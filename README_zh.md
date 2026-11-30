@@ -50,8 +50,8 @@ brew untap moonfruit/tap        # 完全移除 tap
 
 #### 🌐 sing-box-ref1nd
 
-- **主页**：[sing-box reF1nd](https://sing-boxr.dustinwin.us.kg/)
-- **仓库**：[reF1nd/sing-box](https://github.com/reF1nd/sing-box)
+- **主页**：[moonfruit/sing-box](https://github.com/moonfruit/sing-box)
+- **仓库**：[moonfruit/sing-box](https://github.com/moonfruit/sing-box)（reF1nd/sing-box 的 fork）
 - **简介**：通用代理平台，支持多种协议的网络代理工具 (reF1nd 变种)
 
 #### 🪵 sing2seq
@@ -102,6 +102,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：[iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)
 - **简介**：面向 AI 的 Office 文档（.docx、.xlsx、.pptx）命令行工具
 
+#### 📊 quota-mux
+
+- **主页**：[quota-mux](https://github.com/moonfruit/quota-mux)
+- **仓库**：[moonfruit/quota-mux](https://github.com/moonfruit/quota-mux)
+- **简介**：为 T3 Code 聚合多家订阅额度的 HTTP 服务
+
 ### 编程工具
 
 #### 💻 impl
@@ -121,6 +127,18 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **主页**：[rea](https://github.com/morluto/rea)
 - **仓库**：[morluto/rea](https://github.com/morluto/rea)
 - **简介**：通过 CLI 和 MCP 在终端或 agent 中进行逆向工程（安装 `rea` 命令）
+
+#### 🛰️ sonarqube-mcp-server
+
+- **主页**：[sonarqube-mcp-server](https://github.com/SonarSource/sonarqube-mcp-server)
+- **仓库**：[SonarSource/sonarqube-mcp-server](https://github.com/SonarSource/sonarqube-mcp-server)
+- **简介**：通过 SonarQube 为 AI Agent 提供代码质量与安全检查工具
+
+#### 🖼️ zai-mcp-server
+
+- **主页**：[Z.AI 文档](https://docs.z.ai/)
+- **仓库**：N/A
+- **简介**：Z.AI 图片与视频分析的 MCP 服务器
 
 #### 📝 marksman-bundled
 
@@ -157,6 +175,28 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **主页**：[GWT Project](https://www.gwtproject.org/)
 - **仓库**：[gwtproject/gwt](https://github.com/gwtproject/gwt)
 - **简介**：Google Web Toolkit（多版本并存，keg-only），按所需的旧 Java 项目挑选对应版本
+
+### 语言运行时
+
+Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle），在 macOS 上仅支持 Apple Silicon。
+
+#### 🟢 graalnode
+
+- **主页**：[GraalJS](https://www.graalvm.org/javascript/)
+- **仓库**：[oracle/graaljs](https://github.com/oracle/graaljs)
+- **简介**：GraalVM 的 Node.js 实现（安装 `graalnode`）
+
+#### 🐍 graalpy
+
+- **主页**：[GraalPython](https://www.graalvm.org/python/)
+- **仓库**：[oracle/graalpython](https://github.com/oracle/graalpython)
+- **简介**：GraalVM 的 Python 实现（安装 `graalpy`）
+
+#### 💎 truffleruby
+
+- **主页**：[TruffleRuby](https://github.com/truffleruby/truffleruby)
+- **仓库**：[truffleruby/truffleruby](https://github.com/truffleruby/truffleruby)
+- **简介**：GraalVM 的 Ruby 实现（安装 `truffleruby`）
 
 ### 安全与加密
 
@@ -294,9 +334,36 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：N/A
 - **简介**：最新版 Oracle GraalVM JDK，包含 Innovation 版本（仅支持 Apple Silicon）
 
+#### 🧭 claude-code-router-app
+
+- **主页**：[Claude Code Router Desktop](https://ccrdesk.top/)
+- **仓库**：[musistudio/claude-code-router](https://github.com/musistudio/claude-code-router)
+- **简介**：用于在多个模型与供应商之间路由 Claude Code 请求的桌面客户端
+
+#### 🐱 flclash
+
+- **主页**：[FlClash](https://github.com/chen08209/FlClash)
+- **仓库**：[chen08209/FlClash](https://github.com/chen08209/FlClash)
+- **简介**：基于 ClashMeta 的跨平台代理客户端（未公证，Gatekeeper 可能拦截首次启动）
+
+#### 😊 happier
+
+- **主页**：[Happier](https://happier.dev/)
+- **仓库**：[happier-dev/happier](https://github.com/happier-dev/happier)
+- **简介**：面向编码 Agent 的跨设备伴侣应用
+
+#### 🖥️ hclient-cli
+
+- **主页**：[LazyCat](https://lazycat.cloud/download)
+- **仓库**：N/A
+- **简介**：LazyCat 微服务器的命令行客户端
+
 ### 从 homebrew/cask 接管
 
-以下 Cask 于 2026-09-01 被 homebrew/cask 以 `because: :fails_gatekeeper_check` 标记为 disabled。被 disable 的 Cask 完全无法安装或升级——`brew upgrade` 在判断 `--greedy` 之前就会跳过它，`brew install` 则直接报错，且没有任何参数或环境变量可以绕过。本仓库接管这些 Cask 并移除了 `disable!`，其中部分版本也已更新。
+以下 Cask 于 2026-09-01 被 homebrew/cask 以 `because: :fails_gatekeeper_check` 标记为 disabled。
+被 disable 的 Cask 完全无法安装或升级——`brew upgrade` 在判断 `--greedy` 之前就会跳过它，
+`brew install` 则直接报错，且没有任何参数或环境变量可以绕过。本仓库接管这些 Cask 并移除了
+`disable!`，其中部分版本也已更新。
 
 上游至今仍未对它们签名或公证，因此 **Gatekeeper 依然会拦截**。首次启动时请到「**系统设置 → 隐私与安全性**」中放行；若你愿意承担跳过校验的风险，也可以安装时加 `--no-quarantine`。
 
@@ -328,19 +395,14 @@ brew install --cask moonfruit/tap/geogebra
 
 - **主页**：[qBittorrent](https://www.qbittorrent.org/)
 - **仓库**：[qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent)
-- **简介**：点对点 BitTorrent 下载客户端。`qbittorrent` 基于 libtorrent 1.2.x（官方默认推荐），`qbittorrent@lt20` 基于 libtorrent 2.0.x，完整支持 BitTorrent v2；两者互相冲突，只能装其一
+- **简介**：点对点 BitTorrent 下载客户端。`qbittorrent` 基于 libtorrent 1.2.x（官方默认推荐），
+  `qbittorrent@lt20` 基于 libtorrent 2.0.x，完整支持 BitTorrent v2；两者互相冲突，只能装其一
 
 #### 🗜️ rar
 
 - **主页**：[RARLAB](https://www.rarlab.com/)
 - **仓库**：N/A
 - **简介**：数据压缩与备份工具，提供 `rar` 和 `unrar` 命令
-
-#### 🛡️ zap
-
-- **主页**：[ZAP](https://www.zaproxy.org/)
-- **仓库**：[zaproxy/zaproxy](https://github.com/zaproxy/zaproxy)
-- **简介**：免费开源的 Web 应用安全扫描器
 
 ### 字体
 

@@ -52,8 +52,8 @@ brew untap moonfruit/tap        # remove the tap entirely
 
 #### 🌐 sing-box-ref1nd
 
-- **Homepage**: [sing-box reF1nd](https://sing-boxr.dustinwin.us.kg/)
-- **Repository**: [reF1nd/sing-box](https://github.com/reF1nd/sing-box)
+- **Homepage**: [moonfruit/sing-box](https://github.com/moonfruit/sing-box)
+- **Repository**: [moonfruit/sing-box](https://github.com/moonfruit/sing-box) (fork of [reF1nd/sing-box](https://github.com/reF1nd/sing-box))
 - **Description**: Universal proxy platform supporting multiple protocols for network proxying (reF1nd variant)
 
 #### 🪵 sing2seq
@@ -104,6 +104,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)
 - **Description**: AI-friendly CLI for Office documents (.docx, .xlsx, .pptx)
 
+#### 📊 quota-mux
+
+- **Homepage**: [quota-mux](https://github.com/moonfruit/quota-mux)
+- **Repository**: [moonfruit/quota-mux](https://github.com/moonfruit/quota-mux)
+- **Description**: HTTP service aggregating subscription quotas of several providers for T3 Code
+
 ### Programming Tools
 
 #### 💻 impl
@@ -123,6 +129,18 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Homepage**: [rea](https://github.com/morluto/rea)
 - **Repository**: [morluto/rea](https://github.com/morluto/rea)
 - **Description**: Reverse engineer anything from your terminal or agent via CLI and MCP (installs `rea`)
+
+#### 🛰️ sonarqube-mcp-server
+
+- **Homepage**: [sonarqube-mcp-server](https://github.com/SonarSource/sonarqube-mcp-server)
+- **Repository**: [SonarSource/sonarqube-mcp-server](https://github.com/SonarSource/sonarqube-mcp-server)
+- **Description**: Code quality and security tools for AI agents via SonarQube
+
+#### 🖼️ zai-mcp-server
+
+- **Homepage**: [Z.AI Docs](https://docs.z.ai/)
+- **Repository**: N/A
+- **Description**: MCP server for Z.AI image and video analysis
 
 #### 📝 marksman-bundled
 
@@ -160,6 +178,29 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [gwtproject/gwt](https://github.com/gwtproject/gwt)
 - **Description**: Google Web Toolkit (versioned, keg-only). Pick the version matching the Java/legacy project you need
 
+### Language Runtimes
+
+Oracle GraalVM runtimes. They are shipped as prebuilt archives (no bottles),
+and on macOS they are available for Apple Silicon only.
+
+#### 🟢 graalnode
+
+- **Homepage**: [GraalJS](https://www.graalvm.org/javascript/)
+- **Repository**: [oracle/graaljs](https://github.com/oracle/graaljs)
+- **Description**: GraalVM implementation of Node.js (installs `graalnode`)
+
+#### 🐍 graalpy
+
+- **Homepage**: [GraalPython](https://www.graalvm.org/python/)
+- **Repository**: [oracle/graalpython](https://github.com/oracle/graalpython)
+- **Description**: GraalVM implementation of Python (installs `graalpy`)
+
+#### 💎 truffleruby
+
+- **Homepage**: [TruffleRuby](https://github.com/truffleruby/truffleruby)
+- **Repository**: [truffleruby/truffleruby](https://github.com/truffleruby/truffleruby)
+- **Description**: GraalVM implementation of Ruby (installs `truffleruby`)
+
 ### Security & Encryption
 
 #### 🔐 macos-totp-cli
@@ -172,7 +213,8 @@ brew untap moonfruit/tap        # remove the tap entirely
 
 - **Homepage**: [Tongsuo](https://www.tongsuo.net/)
 - **Repository**: [Tongsuo-Project/Tongsuo](https://github.com/Tongsuo-Project/Tongsuo)
-- **Description**: Modern cryptographic primitives and protocols library with support for Chinese national cryptographic algorithms
+- **Description**: Modern cryptographic primitives and protocols library with support for
+  Chinese national cryptographic algorithms
 
 #### 🌐 tscurl
 
@@ -296,11 +338,41 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: N/A
 - **Description**: Latest Oracle GraalVM JDK, including Innovation releases (Apple Silicon only)
 
+#### 🧭 claude-code-router-app
+
+- **Homepage**: [Claude Code Router Desktop](https://ccrdesk.top/)
+- **Repository**: [musistudio/claude-code-router](https://github.com/musistudio/claude-code-router)
+- **Description**: Desktop client for routing Claude Code requests across models and providers
+
+#### 🐱 flclash
+
+- **Homepage**: [FlClash](https://github.com/chen08209/FlClash)
+- **Repository**: [chen08209/FlClash](https://github.com/chen08209/FlClash)
+- **Description**: Multi-platform proxy client based on ClashMeta (not notarized, Gatekeeper may block the first launch)
+
+#### 😊 happier
+
+- **Homepage**: [Happier](https://happier.dev/)
+- **Repository**: [happier-dev/happier](https://github.com/happier-dev/happier)
+- **Description**: Cross-device companion for coding agents
+
+#### 🖥️ hclient-cli
+
+- **Homepage**: [LazyCat](https://lazycat.cloud/download)
+- **Repository**: N/A
+- **Description**: Command-line client for LazyCat MicroServer
+
 ### Adopted from homebrew/cask
 
-homebrew/cask disabled the casks below on 2026-09-01 with `because: :fails_gatekeeper_check`. A disabled cask cannot be installed or upgraded at all — `brew upgrade` skips it before `--greedy` is even considered, and `brew install` raises outright, with no flag or environment variable to override. They are adopted here with the `disable!` stanza removed; some are also updated beyond the homebrew/cask version.
+homebrew/cask disabled the casks below on 2026-09-01 with `because: :fails_gatekeeper_check`.
+A disabled cask cannot be installed or upgraded at all — `brew upgrade` skips it before
+`--greedy` is even considered, and `brew install` raises outright, with no flag or environment
+variable to override. They are adopted here with the `disable!` stanza removed; some are also
+updated beyond the homebrew/cask version.
 
-Upstream still ships these unsigned or un-notarized, so **Gatekeeper will block them**. Approve the app on first launch under **System Settings → Privacy & Security**, or install with `--no-quarantine` if you accept the risk of skipping that check.
+Upstream still ships these unsigned or un-notarized, so **Gatekeeper will block them**. Approve
+the app on first launch under **System Settings → Privacy & Security**, or install with
+`--no-quarantine` if you accept the risk of skipping that check.
 
 While homebrew/cask still carries the same tokens, its definitions take priority, so install these by full name:
 
@@ -330,19 +402,15 @@ brew install --cask moonfruit/tap/geogebra
 
 - **Homepage**: [qBittorrent](https://www.qbittorrent.org/)
 - **Repository**: [qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent)
-- **Description**: Peer to peer BitTorrent client. `qbittorrent` uses libtorrent 1.2.x (upstream's default); `qbittorrent@lt20` uses libtorrent 2.0.x for full BitTorrent v2 support. They conflict, so install only one
+- **Description**: Peer to peer BitTorrent client. `qbittorrent` uses libtorrent 1.2.x (upstream's
+  default); `qbittorrent@lt20` uses libtorrent 2.0.x for full BitTorrent v2 support. They conflict,
+  so install only one
 
 #### 🗜️ rar
 
 - **Homepage**: [RARLAB](https://www.rarlab.com/)
 - **Repository**: N/A
 - **Description**: Archive manager for data compression and backups, providing the `rar` and `unrar` commands
-
-#### 🛡️ zap
-
-- **Homepage**: [ZAP](https://www.zaproxy.org/)
-- **Repository**: [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy)
-- **Description**: Free and open source web app scanner
 
 ### Fonts
 
@@ -428,7 +496,8 @@ brew install --cask moonfruit/tap/geogebra
 
 ## 📄 License
 
-All Casks and Formulae themselves are licensed under the MIT License. However, each package follows its respective license. Please check the corresponding Formula and Cask files for details.
+All Casks and Formulae themselves are licensed under the MIT License. However, each package follows
+its respective license. Please check the corresponding Formula and Cask files for details.
 
 ## 🤝 Contributing
 

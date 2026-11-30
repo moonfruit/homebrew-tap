@@ -83,6 +83,13 @@ Bottles are hosted on GitHub Container Registry under `ghcr.io/v2/moonfruit/bott
 - `zap trash: [...]` 列出 `~/Library/...` 残留路径
 - `verified:` 用于非 GitHub releases 域或自定义 URL；`url "..." , verified: "github.com/<org>/<repo>/"` 是常见写法
 
+## README 维护约定
+
+`README.md` 与 `README_zh.md` 需同步，二者条目一一对应（同一分区下名称相同）。
+
+- 新增/删除 formula 或 cask 时，两份 README 都要同步增删对应条目
+- **`hghub`、`peach` 不列入 README**：两者保留在仓库中，但不要写进 README，也不要在后续同步中补回
+
 ## Pre-commit Checklist
 
 提交前对改动文件依次跑：
