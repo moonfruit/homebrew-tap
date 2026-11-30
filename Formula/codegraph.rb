@@ -7,11 +7,11 @@ class Codegraph < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "09646365786fbbb7e8eeb87d99a3e1732587e43eb88643e07b07d2ba52775d3c"
-    sha256 cellar: :any,                 arm64_golden_gate: "12a1387bfd667325f034990d1614d8736743c8b70f6c2e9ca37e677d8a5fe4a8"
-    sha256 cellar: :any,                 arm64_tahoe:       "12a1387bfd667325f034990d1614d8736743c8b70f6c2e9ca37e677d8a5fe4a8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5a241e27d539b1fe0b86a0e8fd8426c72c819433d52cbc54bb6faca2da7d37d6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ccc21239dec02edbbf109c7ccdf69a1391fd5bf67460df8ea696964c660d16ad"
+    manifest_sha256 "d295db5a547d15b62a0f4889b7fe07f91030d68bf9e27ebdadb21bc0ad7ae17b"
+    sha256 cellar: :any,                 arm64_golden_gate: "151a9a4a21653cfbd196280920410429f01cab78941c0386375c1aee0771d1e4"
+    sha256 cellar: :any,                 arm64_tahoe:       "151a9a4a21653cfbd196280920410429f01cab78941c0386375c1aee0771d1e4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "648d7fef6205d36691b3c9c34591f58aeafd35c9e6fbfca0d493bf7c0acda5b1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ee6b09a9818427f53e3a451f5f34a2b8ce246f20fa11b5445df8bd272682ecc2"
   end
 
   depends_on "node" => :test
