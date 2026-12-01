@@ -1,8 +1,8 @@
 class Seqcli < Formula
   desc "Seq command-line client"
   homepage "https://datalust.co/seq"
-  url "https://github.com/datalust/seqcli/archive/refs/tags/v2026.2.02674.tar.gz"
-  sha256 "b9d7c41a45a285d61f5a067d5dd605b45a90a9c97d542bdb83d25c8c27075a60"
+  url "https://github.com/datalust/seqcli/archive/refs/tags/v2026.2.02708.tar.gz"
+  sha256 "d926385c1f8d938cc79067fe1e99e1903a5be64706baaf6fff1aaa3fdc344ac7"
   license "Apache-2.0"
 
   livecheck do
