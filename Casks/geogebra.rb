@@ -1,6 +1,6 @@
 cask "geogebra" do
-  version "6.0.937.0"
-  sha256 "72329cbbe5cb28c2da05325ce54dc66be159c63a4679de10488524ac7f6b140d"
+  version "6.0.938.0"
+  sha256 "ce6d727303f75eb53d898bd14ec3b55bb42f020a2818c51d93148b1dd783de19"
 
   url "https://download.geogebra.org/installers/#{version.major_minor}/GeoGebra-Classic-#{version.major}-MacOS-Portable-#{version.dots_to_hyphens}.zip"
   name "GeoGebra"
