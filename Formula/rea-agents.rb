@@ -1,8 +1,8 @@
 class ReaAgents < Formula
   desc "Reverse engineer anything from your terminal or agent via CLI and MCP"
   homepage "https://github.com/morluto/rea"
-  url "https://registry.npmjs.org/rea-agents/-/rea-agents-6.10.1.tgz"
-  sha256 "e8cf08c9fa954e998fc8868c23fa8e5f518cdb9553488ec227b31a3bb6903150"
+  url "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz"
+  sha256 "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea"
   license "MIT"
 
   bottle do
@@ -31,6 +31,12 @@ class ReaAgents < Formula
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
     libexec.glob("lib/node_modules/rea-agents/node_modules/@lydell/node-pty-*").each do |platform|
       rm_r platform if platform.basename.to_s != "node-pty-#{os}-#{arch}"
+    end
+
+    # LZMA bundles platform packages in both top-level and nested node_modules.
+    lzma_platform = OS.mac? ? "darwin-#{arch}" : "linux-#{arch}-gnu"
+    libexec.glob("lib/node_modules/rea-agents/**/node_modules/@napi-rs/lzma-*").each do |platform|
+      rm_r platform if platform.basename.to_s != "lzma-#{lzma_platform}"
     end
 
     generate_completions_from_executable(bin/"rea", "completions")
