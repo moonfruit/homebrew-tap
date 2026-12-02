@@ -1,8 +1,8 @@
 class Codegraph < Formula
   desc "Local-first code intelligence for AI agents via MCP"
   homepage "https://github.com/colbymchenry/codegraph"
-  url "https://registry.npmjs.org/@colbymchenry/codegraph/-/codegraph-1.6.6.tgz"
-  sha256 "9cc0fca0ac612f575c5168ee12525d70a362a13a71022d4365e26252471240b0"
+  url "https://registry.npmjs.org/@colbymchenry/codegraph/-/codegraph-1.6.7.tgz"
+  sha256 "9099b4baa4287111f085feae21804dc9a4c57e83710204004ae83b0e3ef8133d"
   license "MIT"
 
   bottle do
