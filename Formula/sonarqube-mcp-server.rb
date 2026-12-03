@@ -1,8 +1,8 @@
 class SonarqubeMcpServer < Formula
   desc "Code quality and security tools for AI agents via SonarQube"
   homepage "https://github.com/SonarSource/sonarqube-mcp-server"
-  url "https://github.com/SonarSource/sonarqube-mcp-server/archive/refs/tags/1.33.0.5260.tar.gz"
-  sha256 "26ee6ed5d973d9e5335cfab8ef6ed149563f7ca0928bcf5812d26d9a646b05cd"
+  url "https://github.com/SonarSource/sonarqube-mcp-server/archive/refs/tags/1.34.0.5518.tar.gz"
+  sha256 "4f922b2d1bb3a8b937e3feddf8bfa6fcb0b53f7ab3dab6c3473bd4e6f752d506"
   license :cannot_represent # Sonar Source-Available License v1.0
 
   livecheck do
