@@ -5,6 +5,15 @@ class Browse < Formula
   sha256 "6d9358eea30155ec9bd3284d49d22841dafa07d9b22b2907fe9946bb19d2a714"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "a73a095d8ed7e04a623f28d4663ea923c95be37f7f099a9952f3ecfa2212f298"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe904246d2ec069011d6e0447b9594513f0ff78134c1095fdef7b8126607bbc4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc2b53ca842c6aa021e138564717a214675cf49dfb5bd8e543ab0f337b92aaff"
+    sha256 cellar: :any,                 arm64_linux:       "99eb2c343aadd6e535767ff1df5cb06cda165bf683ad0109a1941e0af30f9436"
+    sha256 cellar: :any,                 x86_64_linux:      "5134e2d65fe5c11e7de040d805c40bc9139290f7ac586d7f787cfca47284c3d9"
+  end
+
   depends_on "rust" => :build
 
   # Register the stable opt path with MCP clients and leave updates to Homebrew.
