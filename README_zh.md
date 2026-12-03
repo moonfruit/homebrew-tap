@@ -30,6 +30,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 
 ### 应用与工具
 
+#### 🌐 browse
+
+- **主页**：[browse](https://github.com/anomalyco/browse)
+- **仓库**：[anomalyco/browse](https://github.com/anomalyco/browse)
+- **简介**：浏览器自动化 CLI 与 MCP 服务端。运行 `browse install` 配置客户端，CLI 版本由 Homebrew 管理，Chromium 扩展单独安装。
+
 #### 🔌 ccstatusline
 
 - **主页**：[ccstatusline](https://github.com/sirmalloc/ccstatusline)

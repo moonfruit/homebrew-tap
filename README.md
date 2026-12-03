@@ -32,6 +32,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 
 ### Applications & Tools
 
+#### 🌐 browse
+
+- **Homepage**: [browse](https://github.com/anomalyco/browse)
+- **Repository**: [anomalyco/browse](https://github.com/anomalyco/browse)
+- **Description**: Native CLI and MCP server for browser automation. Run `browse install` to configure your agents. Homebrew manages CLI updates. The Chromium extension is installed separately.
+
 #### 🔌 ccstatusline
 
 - **Homepage**: [ccstatusline](https://github.com/sirmalloc/ccstatusline)
