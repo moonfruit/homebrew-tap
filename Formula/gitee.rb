@@ -9,6 +9,15 @@ class Gitee < Formula
     url "https://gitee.com/oschina/gitee-cli.git"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "38244cba03da4d2af926b67057d656d3539cae76c72bfe20900dc084712adeab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed3578e2adde4da0e05fa61765cf605e07e1fbe6fddb30491381ec83f535db95"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed3578e2adde4da0e05fa61765cf605e07e1fbe6fddb30491381ec83f535db95"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e637d467c2dc546b14ff47dd1b0b787cbabbb8cddc63c942b4898d727fb96d3"
+    sha256 cellar: :any,                 x86_64_linux:      "1b12730ee79d317fb96780472868d99b0065d679a24deaa13c0498672345da25"
+  end
+
   depends_on "go" => :build
 
   def install
