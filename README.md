@@ -50,6 +50,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
 - **Description**: Persistent memory compression system for Claude Code (run `claude-mem install` to register the plugin)
 
+#### 🛠️ gitee
+
+- **Homepage**: [Gitee CLI](https://gitee.com/oschina/gitee-cli)
+- **Repository**: [oschina/gitee-cli](https://gitee.com/oschina/gitee-cli)
+- **Description**: Manage Gitee repositories, issues, pull requests, and releases with the `gitee` command.
+
 #### 🌐 sing-box-beta
 
 - **Homepage**: [sing-box](https://sing-box.sagernet.org/)

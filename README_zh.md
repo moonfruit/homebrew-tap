@@ -48,6 +48,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：[thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
 - **简介**：Claude Code 的持久化记忆压缩系统（需执行 `claude-mem install` 注册插件）
 
+#### 🛠️ gitee
+
+- **主页**：[Gitee CLI](https://gitee.com/oschina/gitee-cli)
+- **仓库**：[oschina/gitee-cli](https://gitee.com/oschina/gitee-cli)
+- **简介**：使用 `gitee` 命令管理 Gitee 仓库、Issue、Pull Request 和发行版。
+
 #### 🌐 sing-box-beta
 
 - **主页**：[sing-box](https://sing-box.sagernet.org/)
