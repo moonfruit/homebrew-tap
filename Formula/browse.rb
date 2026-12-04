@@ -1,8 +1,8 @@
 class Browse < Formula
   desc "Connect MCP clients to your browser"
   homepage "https://github.com/anomalyco/browse"
-  url "https://github.com/anomalyco/browse/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "6d9358eea30155ec9bd3284d49d22841dafa07d9b22b2907fe9946bb19d2a714"
+  url "https://github.com/anomalyco/browse/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "2f2e0645da31a32e5cab2890019ce790a270d7c09412743285946f19a7f10587"
   license "MIT"
 
   bottle do
