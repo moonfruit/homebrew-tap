@@ -70,7 +70,8 @@ jobs:
               unbottled=true
             elif jq -e --arg name "$name" 'any(.[]; . == $name)' <<<"$no_bottle" &>/dev/null; then
               unbottled=true
-              if raw_file "Formula/${name}.rb" | grep -q '^  bottle do$'; then
+              formula_content="$(raw_file "Formula/${name}.rb")"
+              if grep -q '^  bottle do$' <<<"$formula_content"; then
                 echo "::error::\`${name}\` is in \`no_bottle_formulae.json\` but has a \`bottle do\` block."
                 exit 1
               fi
