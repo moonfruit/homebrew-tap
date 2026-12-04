@@ -1,8 +1,8 @@
 class QuotaMux < Formula
   desc "HTTP service aggregating subscription quotas for T3 Code"
   homepage "https://github.com/moonfruit/quota-mux"
-  url "https://github.com/moonfruit/quota-mux/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "efb3395247c40ccbaa0fce0a49e8eb02ba1c407abc8f14d4942689bf51d43ead"
+  url "https://github.com/moonfruit/quota-mux/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "837627b63d7bc9de90e96e070e1e0b41ea6c2e462d569e14ec2ea5f75dc18540"
   license "MIT"
   head "https://github.com/moonfruit/quota-mux.git", branch: "main"
 
