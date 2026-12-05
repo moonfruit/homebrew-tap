@@ -1,9 +1,9 @@
 class SingBoxRef1nd < Formula
   desc "Universal proxy platform"
   homepage "https://github.com/moonfruit/sing-box"
-  url "https://github.com/moonfruit/sing-box/archive/refs/tags/v1.15.0-alpha.16-reF1nd-moonfruit.tar.gz"
-  version "1.15.0-alpha.16-reF1nd-moonfruit"
-  sha256 "c5fc5b2d110f6755153860333002d78473da8fd26d0bacfa360fa18fb5c3ed72"
+  url "https://github.com/moonfruit/sing-box/archive/refs/tags/v1.15.0-alpha.16-reF1nd.1-moonfruit.tar.gz"
+  version "1.15.0-alpha.16-reF1nd.1-moonfruit"
+  sha256 "889f0a595cf09c0b14ca1da536c9c9986899e722c8c96a650664e74edd391d8a"
   license "GPL-3.0-or-later"
   head "https://github.com/moonfruit/sing-box.git", branch: "moonfruit"
 
