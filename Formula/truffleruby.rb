@@ -1,18 +1,18 @@
 class Truffleruby < Formula
   desc "GraalVM implementation of Ruby"
   homepage "https://github.com/truffleruby/truffleruby"
-  version "40.1.0"
+  version "40.1.1"
   license :cannot_represent # GraalVM Free Terms and Conditions
 
   if OS.mac?
     url "https://github.com/truffleruby/truffleruby/releases/download/graal-#{version}/truffleruby-#{version}-macos-aarch64.tar.gz"
-    sha256 "373cfbdc39ce913fe2b8674e28b0224350823db301a899dbbc3babe7c50ee951"
+    sha256 "45a9ee573caf303bec142eda6a5b72864f37ca1863aec08a8bbce4b136827d7b"
   elsif Hardware::CPU.arm?
     url "https://github.com/truffleruby/truffleruby/releases/download/graal-#{version}/truffleruby-#{version}-linux-aarch64.tar.gz"
-    sha256 "184693987df9a87168e2ab2259f3109e5595e931a6a9342a0b17e548f3f5bc70"
+    sha256 "ddd666b7597ac346a84d28665958320ef9ecab67fcbb964733318a9bff644661"
   else
     url "https://github.com/truffleruby/truffleruby/releases/download/graal-#{version}/truffleruby-#{version}-linux-amd64.tar.gz"
-    sha256 "0211fdc9b057d26aa4ca50c84628d8aff47fe142f17fc0399a2b09329e4d84e6"
+    sha256 "374e0c6c5a7f129e97bdbd28b2467553c1c3090f69707f309c8ea17bd1e622dd"
   end
 
   on_macos do
