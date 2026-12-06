@@ -1,9 +1,9 @@
 cask "sfm@beta" do
   arch arm: "Apple", intel: "Intel"
 
-  version "1.15.0-alpha.16"
-  sha256 arm:   "45fd5452400e13abbcefd8fc00d0a73eb4a07cac1983ed36b6d2046191791c95",
-         intel: "5dae3ea71e78148d2150dc5abd94c5136b671cbdbebf3ff50d7baf5743377bb2"
+  version "1.15.0-alpha.17"
+  sha256 arm:   "2868f7db9b3a287479b155e2c84a68ec44562a87da896522ba21877b5f38f578",
+         intel: "8f21fac2eee46596bd0ee19afbff0d8768c66d986ed78c12a9750ec979baa26d"
 
   url "https://github.com/SagerNet/sing-box/releases/download/v#{version}/SFM-#{version}-#{arch}.pkg"
   name "SFM beta"
