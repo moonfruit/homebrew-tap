@@ -38,6 +38,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [anomalyco/browse](https://github.com/anomalyco/browse)
 - **Description**: Native CLI and MCP server for browser automation. Run `browse install` to configure your agents. Homebrew manages CLI updates. The Chromium extension is installed separately.
 
+#### 📱 swipt
+
+- **Homepage**: [Swipt](https://swipt.io/)
+- **Repository**: [swipt-automation/swipt](https://github.com/swipt-automation/swipt)
+- **Description**: Host CLI for mobile device automation. Run `swipt driver` to serve the Swipt API and MCP for a connected device.
+
 #### 🔌 ccstatusline
 
 - **Homepage**: [ccstatusline](https://github.com/sirmalloc/ccstatusline)

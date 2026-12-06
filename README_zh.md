@@ -36,6 +36,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：[anomalyco/browse](https://github.com/anomalyco/browse)
 - **简介**：浏览器自动化 CLI 与 MCP 服务端。运行 `browse install` 配置客户端，CLI 版本由 Homebrew 管理，Chromium 扩展单独安装。
 
+#### 📱 swipt
+
+- **主页**：[Swipt](https://swipt.io/)
+- **仓库**：[swipt-automation/swipt](https://github.com/swipt-automation/swipt)
+- **简介**：移动设备自动化的宿主机 CLI。运行 `swipt driver` 可为连接的设备提供 Swipt API 和 MCP 服务。
+
 #### 🔌 ccstatusline
 
 - **主页**：[ccstatusline](https://github.com/sirmalloc/ccstatusline)
