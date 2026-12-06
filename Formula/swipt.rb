@@ -13,6 +13,15 @@ class Swipt < Formula
     end
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "f81751dd94c6fce3ffbd71479319787ca1e0d61e545e6f91c2e53a97c5ae228d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b4c08c04c53342a3fc35ad869b4e277795d6467fb66eafa65421f2a75b5eaa66"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f3329b571ffd5ebc4bbed10beb661de7f4581ded2caccf833538751b06b4eef5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b07fb96da57f80b8f0fb83a387e2b1d41e1e16ec4b91a73f1319b5f6470798f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dddf9014346ec6a51a292b686e2db387c616ea30549189f934b165cea2847f73"
+  end
+
   depends_on "go" => :build
 
   on_linux do
