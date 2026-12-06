@@ -1,9 +1,9 @@
 cask "peach" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.64.0"
-  sha256 arm:   "becb7ca914b440ce200b349b715d58decaf5e708bb2250d750c6013ce36de056",
-         intel: "b35dc73f6ca0e643eeed4243ccd7acc61dfbf4f8f81da96c8bbc636e051b140d"
+  version "0.65.0"
+  sha256 arm:   "b0331d8d2a05cfbfa19958d396790d1efbf2ffb1c71aeee595d2fbab78f9b6cb",
+         intel: "ea5d0744079f3ff28cc280416a7c62b2fccc44c34e4fa0455e7cd7d52f74102e"
 
   url "https://github.com/peach-mitao/peach/releases/download/v#{version}/Peach-#{version}-macos-#{arch}.dmg"
   name "Peach"
