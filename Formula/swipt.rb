@@ -14,12 +14,7 @@ class Swipt < Formula
   end
 
   bottle do
-    root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "30d2ac96131c15674c83893cd5e1329c6271d084080357bd7d1fcc38786e55c7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "feb6276ce82cf4e2772711db52353482c6f25b08cf1974450f1312669ad98d71"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "596d0c7a4bc34d2c0f69655e999ee410504d8ea5c8b9afd078f37b635fdccd01"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4f6ed4179e36e66e53215e7f69cadfd65b0163d9b0cc0f4996d4a4fdb278c925"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b3b05ce10d4eab37df980689856b7cde45ca874be74528eb73412dc4952d21c4"
+    rebuild 1
   end
 
   depends_on "go" => :build
