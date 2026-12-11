@@ -7,9 +7,9 @@ class Remindctl < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "6c18cb5d295c8af2beb73a5784a41beb24459ad013d2010c65e1aeba8ae3143d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6dd92dccf573fabe723da48a8516f9ba0206bd8aafbfd1ba41758cf583e9cd5c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae76fc8eb1d3c7f0c8ab1fb77442f635d68e00dc2a0b2960891824b7efc80350"
+    manifest_sha256 "5df171a2f59ca84b9223c4472c1b5dba84ff145bb366449066c277b5911eb7c4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64a4e4c50011c14cec1b116aa6ef429e251228c81849c98709575cc38f80fee5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad7cd40dccc89bd4def3456898388868de3de8c862c46ec1dcf2c380b4a7ed26"
   end
 
   depends_on xcode: ["16.0", :build]
