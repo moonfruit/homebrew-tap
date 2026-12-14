@@ -14,11 +14,11 @@ class SingBoxRef1nd < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "091ca3dcabea5afed93512cdebafd764a6e252a2d8b788644aca34fbd4166981"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3dc477e93812d6f17bf15b5f7e35bfc95b1884d89474417f7ab79adab986b885"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a8515525435fee31e05d0bc62f59a3f04839d45a16482f3d9f23ae9f1f41555"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b3e53e82403b28a31d88f4f767894f3c1ead0f565ab4eab15d85185bd7e3da59"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a5556e93f623fafce2fea6ea25629fce7cdcd69582ab10237d71075d34b6889f"
+    manifest_sha256 "9bbc0a836f81272c4c638888fbdc139e1cc506406db3481cf707544d41408195"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5b37e8b4aee95d03da572156e0eb1aef669cae5ca3be485034ee37cf509fc9c4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cafd96da64c65839230500042fdf2db2f00a0a9024f39a015ecb4055c5cc30cb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "80ff3a507d418904a1e4e06a80dba7fcd65bb9e91abea4a832abe61f90a581ab"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "16c8d24b645e7b589b63e7e14fabd739753efe9cf554ada99ac4047db259a3c5"
   end
 
   keg_only :versioned_formula
