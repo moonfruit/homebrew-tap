@@ -1,9 +1,9 @@
 cask "katrain" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.20.1"
-  sha256 arm:   "b4a3c43e062fd87cbbe2e7e5b019f57d1d9c269ceeb62fdc22a9546aa42c4b33",
-         intel: "9588b62a099673fa9e9fe5570290f5b68b22dff45e866e79b4572e0929a05971"
+  version "1.21.0"
+  sha256 arm:   "3159e1963b70e0e0338c380df0ea6356f98ab892300400328fb03479352c7321",
+         intel: "85281132acfac4e1e5271bb001fa3ab8e5c792deef8a63a2133c37e4f8ab3963"
 
   url "https://github.com/sanderland/katrain/releases/download/v#{version}/KaTrain-#{version}-#{arch}.dmg"
   name "KaTrain"
