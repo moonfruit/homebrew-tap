@@ -1,0 +1,45 @@
+cask "cmux-classic" do
+  version "0.65.2.2"
+  sha256 "18e8848e19d4e08ff0aefb30f180fdb3eafb3f32f0b361394351a58e505d397f"
+
+  url "https://github.com/manaflow-ai/cmux/releases/download/v#{version}/cmux-macos.dmg"
+  name "cmux Classic"
+  desc "Ghostty-based terminal with vertical tabs and notifications for AI coding agents"
+  homepage "https://www.cmux.dev/"
+
+  livecheck do
+    url :url
+    regex(/^v(0(?:\.\d+)+)$/i)
+  end
+
+  auto_updates true
+  conflicts_with cask: "cmux"
+  depends_on macos: :sonoma
+
+  app "cmux.app"
+  binary "#{appdir}/cmux.app/Contents/Resources/bin/cmux"
+
+  uninstall launchctl: "application.com.cmuxterm.cua.*",
+            quit:      "com.cmuxterm.app"
+
+  zap trash: [
+    "~/.cmuxterm",
+    "~/.config/cmux",
+    "~/Library/Application Support/cmux",
+    "~/Library/Application Support/com.cmuxterm.app",
+    "~/Library/Caches/cmux",
+    "~/Library/Caches/com.cmuxterm.app",
+    "~/Library/Caches/SentryCrash/cmux",
+    "~/Library/HTTPStorages/com.cmuxterm.app",
+    "~/Library/HTTPStorages/com.cmuxterm.app.binarycookies",
+    "~/Library/Logs/cmux-focus.log",
+    "~/Library/Logs/cmux-update.log",
+    "~/Library/Preferences/com.cmuxterm.app.plist",
+    "~/Library/WebKit/com.cmuxterm.app",
+  ]
+
+  caveats <<~EOS
+    The built-in updater offers newer versions of cmux.
+    To stay on 0.x, skip in-app updates.
+  EOS
+end

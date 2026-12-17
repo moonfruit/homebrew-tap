@@ -314,6 +314,12 @@ and on macOS they are available for Apple Silicon only.
 
 ### Applications
 
+#### 🖥️ cmux-classic
+
+- **Homepage**: [cmux](https://www.cmux.dev/)
+- **Repository**: [manaflow-ai/cmux](https://github.com/manaflow-ai/cmux)
+- **Description**: Classic cmux 0.x terminal. Installs `cmux.app` and the `cmux` CLI. Conflicts with the `cmux` cask.
+
 #### 📱 macapk
 
 - **Homepage**: [Mac.apk](https://github.com/kksimp/Mac.apk)

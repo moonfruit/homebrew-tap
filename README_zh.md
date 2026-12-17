@@ -310,6 +310,12 @@ Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle）�
 
 ### 应用程序
 
+#### 🖥️ cmux-classic
+
+- **主页**：[cmux](https://www.cmux.dev/)
+- **仓库**：[manaflow-ai/cmux](https://github.com/manaflow-ai/cmux)
+- **简介**：经典版 cmux 0.x 终端，安装 `cmux.app` 和 `cmux` 命令，与 `cmux` Cask 冲突。
+
 #### 📱 macapk
 
 - **主页**：[Mac.apk](https://github.com/kksimp/Mac.apk)
