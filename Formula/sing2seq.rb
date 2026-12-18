@@ -1,8 +1,8 @@
 class Sing2seq < Formula
   desc "Transporter used to send sing-box logs to seq"
   homepage "https://github.com/moonfruit/sing2seq"
-  url "https://github.com/moonfruit/sing2seq/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "91a1178b81adf1b5c6a089ce86c209f709e135f2ad8b2e98244e6a4b97903cfd"
+  url "https://github.com/moonfruit/sing2seq/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "b539cfb7fabd6f77200d990864b774d08829a90faaa5e265ff440eb0c11e555f"
   license "MIT"
 
   bottle do
