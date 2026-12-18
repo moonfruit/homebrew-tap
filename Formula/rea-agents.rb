@@ -7,11 +7,11 @@ class ReaAgents < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "dabaa7cea8761fb4208a7e28a4853dc48788a94b7546e6c570a9f04a9a3c557c"
-    sha256 cellar: :any,                 arm64_golden_gate: "ba637f04ae438723c1abd033115d1049368d7467db7baf5996c20128ca78f0e1"
-    sha256 cellar: :any,                 arm64_tahoe:       "ba637f04ae438723c1abd033115d1049368d7467db7baf5996c20128ca78f0e1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "59b6a2839c40185b12880b6b424a9c33b872de914cecce0dcf573651a1a19cdd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7dac21ca9e832b8d265693b8fcb5c90fbf20ea6f74c5b4f261bd1d51cc9f864b"
+    manifest_sha256 "295f399b621919baec3a53f97f1a950280819852651ce0d41b796e33abaca1e8"
+    sha256 cellar: :any,                 arm64_golden_gate: "6c0fb265c76691bc5c27d0d8765e3fcb1766e23a3e9d167d0529b58c891abc8e"
+    sha256 cellar: :any,                 arm64_tahoe:       "6c0fb265c76691bc5c27d0d8765e3fcb1766e23a3e9d167d0529b58c891abc8e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fea259d0cecbeebe887686e0c278a08201a6fb3e9664607bcbd5d7d4f9768ea3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ac8824d547cf7edaf7a96deb301d3ec1bbbfef294311034e8d583d7e062fb481"
   end
 
   depends_on "node"
