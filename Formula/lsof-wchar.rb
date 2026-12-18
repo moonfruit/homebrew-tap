@@ -8,10 +8,12 @@ class LsofWchar < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8608f0b9a3cd53449946e274e5f8b7b1ad028e26216cb75cea355018eb561701"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f11f9f4d260cc864334d85f899c09e20df2db745fa4f2b394dab1dcc1a92710b"
-    sha256 cellar: :any,                 arm64_linux:       "578b95729afffd60fe77abfa43e95323802118343c27332943e6dbbf1163e729"
-    sha256 cellar: :any,                 x86_64_linux:      "1923cb2944eb5beff366cd560620054a7a49498d85ae7a9efe3689e35bdff4d1"
+    rebuild 1
+    manifest_sha256 "0d3acc8c6414af4851c8f3305b753f7da73eac6b5a99404c40c3696d32de1098"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de1d71ef0b79b3d34cb98870c40590a09bd1f55488a9ecad98678830bf27331c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f3dc9e5cb70ea6be163117724e5cbb63849460d27866de6a145044432266de6"
+    sha256 cellar: :any,                 arm64_linux:       "f1eb75a8102a3002d99849fe6ee66adc848a5b23015bab50187d254cd0e7e547"
+    sha256 cellar: :any,                 x86_64_linux:      "ce285382fcb3d8cf09c55efa6d42fdacb52c35f40b7613c316cc0b48884395f8"
   end
 
   keg_only :versioned_formula
