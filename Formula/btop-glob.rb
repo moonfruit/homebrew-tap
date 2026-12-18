@@ -9,11 +9,11 @@ class BtopGlob < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "3a8873b5a95d22907297f4e7233c6f0109cef4dd8b155fbebd645575e5956b34"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "199990188343f141e7f5d8966764685a4f9a5dba2253e582436cdb65c8d1ae5e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9919e3fdbef50b7913ac87d3093b838aa92ff98cbf6cdfb9535f3622ee711562"
-    sha256 cellar: :any,                 arm64_linux:       "b5b5925ea69f2f2a980787bf802768703a0da9ca4f883a1461d94148b162445b"
-    sha256 cellar: :any,                 x86_64_linux:      "96615b6463ae12a4cb2ce66ac7205a2e0b7470174131230b2a1aafe36c2ac30a"
+    manifest_sha256 "a2366a330fda75f4edce59454afda7f919ea2da23c4d310486ab8c322111ccbd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ba58d76091e26a4bf7f08a519f4a0bafa560aa2e494086d687bc15c415611cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7bd197039e7d01325d1c1e21d3421da475a30e47368d2abb429cb7eaa3b250c8"
+    sha256 cellar: :any,                 arm64_linux:       "6f67c84993af505d7b9cfc13014988f3888dc0c4be528c10d904e5fe94dcc248"
+    sha256 cellar: :any,                 x86_64_linux:      "a2920b4af9a13f97d040f5708b260b8fa0e34967791d5a416a2eeb2ed61f56e4"
   end
 
   keg_only :versioned_formula
