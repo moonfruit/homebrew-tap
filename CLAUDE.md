@@ -51,7 +51,7 @@ brew style --fix Formula/<name>.rb
 # Test
 brew test moonfruit/tap/<name>
 
-# Livecheck — verify upstream regex
+# Livecheck — verify upstream version detection
 brew livecheck moonfruit/tap/<name>
 brew livecheck --tap moonfruit/tap
 
@@ -67,11 +67,15 @@ brew bump-cask-pr   --no-fork --no-browse --tap moonfruit/tap <name>
 
 Bottles are hosted on GitHub Container Registry under `ghcr.io/v2/moonfruit/bottle` 并由线上 CI 构建发布，**不要在本地手工跑 `brew bottle`**。线上 `pr-pull` 流程会自动产出多平台 bottle 并把 `sha256` 行回写进 Formula。
 
+## Livecheck
+
+Formula 和 Cask 都必须能通过 `brew livecheck` 正确获取上游版本。优先使用 Homebrew 默认策略，省略 `livecheck` 块。
+只有确认默认策略无法正确获取版本时，才添加 `livecheck do ... end`，并参考官方 tap 中同类软件的写法。
+
 ## Formula Conventions
 
 - Versioned/conflicting formulae use `keg_only :versioned_formula` (see `openssl@1.0.rb`, `sing-box-beta.rb`, `gwt@2.*`)
 - Go formulae use `depends_on "go" => :build` + `std_go_args(output: ..., ldflags: "-s -w")`；多命令仓库循环编译 `cmd/*`（见 `gotools.rb`）
-- `livecheck do ... end` 必备；`regex(...)` 参考 homebrew-core 同类项目
 - `service do` 块用于 `brew services`（见 `sing-box-beta.rb`、`sing-box-ref1nd.rb`）
 - 不手工编辑 `bottle do` 块 — 由线上 CI 在 `pr-pull` 阶段写入
 
