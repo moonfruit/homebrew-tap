@@ -286,6 +286,12 @@ and on macOS they are available for Apple Silicon only.
 - **Repository**: [azhuchkov/tunblkctl](https://github.com/azhuchkov/tunblkctl)
 - **Description**: Command-line frontend for Tunnelblick (OpenVPN)
 
+#### 📊 btop-glob
+
+- **Homepage**: [btop](https://github.com/aristocratos/btop)
+- **Repository**: [moonfruit/btop](https://github.com/moonfruit/btop)
+- **Description**: Resource monitor with `?`, `*` and `**` support in `disks_filter`. Run `"$(brew --prefix)/opt/btop-glob/bin/btop"` alongside the standard `btop`.
+
 #### 📂 lsof-wchar
 
 - **Homepage**: [lsof](https://github.com/lsof-org/lsof)
