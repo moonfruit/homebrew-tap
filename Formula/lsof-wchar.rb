@@ -14,12 +14,12 @@ class LsofWchar < Formula
     sha256 cellar: :any,                 x86_64_linux:      "1923cb2944eb5beff366cd560620054a7a49498d85ae7a9efe3689e35bdff4d1"
   end
 
+  keg_only :versioned_formula
+
   on_linux do
     depends_on "groff" => :build
     depends_on "libtirpc"
   end
-
-  conflicts_with "lsof", because: "both install `lsof` binaries"
 
   # Fix segfault when epoll fdinfo is unavailable, e.g. inside a container
   patch do
