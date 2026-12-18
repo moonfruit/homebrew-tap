@@ -3,10 +3,10 @@ cask "happier" do
   os macos: "darwin", linux: "linux"
   ext = on_system_conditional macos: "dmg", linux: "AppImage"
 
-  version "0.2.28"
-  sha256 arm:          "4c726fdaef995375ae95cd9d64d3acbe4ef3597badd46d18acedc553aab7ab31",
-         intel:        "c4ea5765630aae46d7ea91f1e9c11bb95808af87ac8eb38f413b8b9a4ac4e8f6",
-         x86_64_linux: "7241dd6882cce40c6f5beb2d39973cb08b343448818d537433f8b2d5b9581289"
+  version "0.2.29"
+  sha256 arm:          "7f5fff075e30b7a53baa0b08e4fe80cb8c15dc071d3a370c73547e9b8a8c2f63",
+         intel:        "cd3b108181e3bc968fbe6796a67559ec8f9b22dd43d10b45ceacca35e88e7ee5",
+         x86_64_linux: "3954ff1d599346a6452c05c535f54fd4919b82e3602d59fe6928d6474b28cbed"
 
   on_macos do
     depends_on macos: :ventura
