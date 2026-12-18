@@ -7,6 +7,15 @@ class BtopGlob < Formula
   license "Apache-2.0"
   head "https://github.com/moonfruit/btop.git", branch: "moonfruit"
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "3a8873b5a95d22907297f4e7233c6f0109cef4dd8b155fbebd645575e5956b34"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "199990188343f141e7f5d8966764685a4f9a5dba2253e582436cdb65c8d1ae5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9919e3fdbef50b7913ac87d3093b838aa92ff98cbf6cdfb9535f3622ee711562"
+    sha256 cellar: :any,                 arm64_linux:       "b5b5925ea69f2f2a980787bf802768703a0da9ca4f883a1461d94148b162445b"
+    sha256 cellar: :any,                 x86_64_linux:      "96615b6463ae12a4cb2ce66ac7205a2e0b7470174131230b2a1aafe36c2ac30a"
+  end
+
   keg_only "it installs the same files as btop"
 
   depends_on "lowdown" => :build
