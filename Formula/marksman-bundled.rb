@@ -1,8 +1,8 @@
 class MarksmanBundled < Formula
   desc "Language Server Protocol for Markdown"
   homepage "https://github.com/artempyanykh/marksman"
-  url "https://github.com/artempyanykh/marksman/archive/refs/tags/2026-02-08.tar.gz"
-  sha256 "a3ba5f8ef5be5d7ede2ec5ae9f303d2d776f476734ff66254be8e6df0e0f090e"
+  url "https://github.com/artempyanykh/marksman/archive/refs/tags/2026-12-18.tar.gz"
+  sha256 "234d1fff8744a552c91bd1de3f4bb7ed06fb01af7e5396e5531e6aae71210c83"
   license "MIT"
   head "https://github.com/artempyanykh/marksman.git", branch: "main"
 
