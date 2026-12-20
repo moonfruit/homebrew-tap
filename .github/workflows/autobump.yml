@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
 
       # Bump PRs opened with `GITHUB_TOKEN` wait for manual CI approval; an
       # app token runs CI at once and shows the PRs as authored by the bot.
@@ -50,7 +50,7 @@ jobs:
 
       - name: Set up git
         id: git_setup
-        uses: Homebrew/actions/git-user-config@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        uses: Homebrew/actions/git-user-config@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           username: ${{ steps.app-token.outputs.app-slug }}[bot]
 
