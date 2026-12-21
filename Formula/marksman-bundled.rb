@@ -8,11 +8,11 @@ class MarksmanBundled < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    rebuild 2
-    sha256 cellar: :any, arm64_golden_gate: "e223693d51b50d318118903f27891de8b0bd266b4f045fa005cc64b026bb9b38"
-    sha256 cellar: :any, arm64_tahoe:       "7f80eb5225fc68b28b1acdc15fd2a3c6139733169847198cb77373c671cb9fa6"
-    sha256 cellar: :any, arm64_linux:       "a61665302072349256f86327d28fa8db276792b1ab34106ced419bdecde06c72"
-    sha256 cellar: :any, x86_64_linux:      "92baa22f919d57823288f8b47eb4c5311ef00a710222f6ce71e419a509c0169d"
+    manifest_sha256 "9be0695ac9e480758c20d2237dad707bef1ff6a1182c6b84200d41ac4562ccbc"
+    sha256 cellar: :any, arm64_golden_gate: "90b33db2870e3d47f520328c07e8febd92df2c97bcf082e34fd767feaa143fb6"
+    sha256 cellar: :any, arm64_tahoe:       "b69b17b8f528b627f8365e2cccffbc7d1998e8565bf0c624f5cc92e445b92216"
+    sha256 cellar: :any, arm64_linux:       "4511380aa9ad3a6416cdd7bb4adb30b9e68bb40980ad8bc861985669388372b3"
+    sha256 cellar: :any, x86_64_linux:      "fb8aba90a383c6528608dd5e066f592e710ae12e0c92fbbbb3241b96ec6a4566"
   end
 
   depends_on "dotnet@10" => :build
