@@ -4,7 +4,6 @@ class BtopGlob < Formula
   url "https://github.com/aristocratos/btop/archive/refs/tags/v1.4.8.tar.gz"
   sha256 "67e07c21b770a6d884c5e50ba1d2cfc90732ea57459367d8732ec7ecbeb3be5f"
   license "Apache-2.0"
-  version_scheme 1 # Migrate from 1.4.8-moonfruit to upstream versions.
   head "https://github.com/aristocratos/btop.git", branch: "main"
 
   bottle do
@@ -16,14 +15,14 @@ class BtopGlob < Formula
     sha256 cellar: :any,                 x86_64_linux:      "a2920b4af9a13f97d040f5708b260b8fa0e34967791d5a416a2eeb2ed61f56e4"
   end
 
-  keg_only :versioned_formula
-
   depends_on "lowdown" => :build
 
   on_macos do
     depends_on "coreutils" => :build
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1600
   end
+
+  conflicts_with "btop", because: "both install `btop` binaries"
 
   fails_with :clang do
     build 1600

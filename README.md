@@ -290,7 +290,7 @@ and on macOS they are available for Apple Silicon only.
 
 - **Homepage**: [btop](https://github.com/aristocratos/btop)
 - **Repository**: [aristocratos/btop](https://github.com/aristocratos/btop)
-- **Description**: Resource monitor with `?`, `*` and `**` support in `disks_filter`. Run `"$(brew --prefix)/opt/btop-glob/bin/btop"` to select the patched binary.
+- **Description**: Resource monitor with `?`, `*` and `**` support in `disks_filter`. Installs `btop` and conflicts with the `btop` formula.
 
 #### 📂 lsof-wchar
 

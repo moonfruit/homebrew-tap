@@ -286,7 +286,7 @@ Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle）�
 
 - **主页**：[btop](https://github.com/aristocratos/btop)
 - **仓库**：[aristocratos/btop](https://github.com/aristocratos/btop)
-- **简介**：支持在 `disks_filter` 中使用 `?`、`*` 和 `**` 的系统资源监视器。运行 `"$(brew --prefix)/opt/btop-glob/bin/btop"` 启动补丁版。
+- **简介**：支持在 `disks_filter` 中使用 `?`、`*` 和 `**` 的系统资源监视器。提供 `btop` 命令，与官方 `btop` 冲突。
 
 #### 📂 lsof-wchar
 
