@@ -8,11 +8,11 @@ class OfficecliBundled < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "9a0cf7c100703b01d919011351a45d7a0381af55f5b866b29d43ac12c5aafad3"
-    sha256 cellar: :any, arm64_golden_gate: "40015439ac55b764800ec466a3ce180be70dbbae64e987b88e2bb5ca21317e88"
-    sha256 cellar: :any, arm64_tahoe:       "5543dbf99e10be3a910f983d74fc5cb83db4fadb23c8056831606b9183549d6d"
-    sha256 cellar: :any, arm64_linux:       "c18e44610af2ad7a20b1a57f75c895ab0b36558e0798511aad219948ccc007fe"
-    sha256 cellar: :any, x86_64_linux:      "a27abdf2cc545593c18b080b846e20fdac33b3195d46c9131446853a0bf8d9e4"
+    manifest_sha256 "fa98072ab32d7e25060747d024ba8faf8d47646d91858d188173d23f13750a50"
+    sha256 cellar: :any, arm64_golden_gate: "be8c4837c5f536106301a58c119c3603ef7c31fda687cb47cbf16fba7dd8c5b5"
+    sha256 cellar: :any, arm64_tahoe:       "ff8c2afd53edb3a9064d869c8e85e061e6be1eeeb2fbff81e5431cbb054ddfd4"
+    sha256 cellar: :any, arm64_linux:       "2be4cb9c32d97b3d64f84eceb94c1debcd5d847d4ea285fc1edae4c9653b63d3"
+    sha256 cellar: :any, x86_64_linux:      "9eead016977ec438f94b10867f36370b1276cfd570b19d177976e2f7a032a473"
   end
 
   depends_on "dotnet@10" => :build
