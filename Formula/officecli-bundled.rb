@@ -1,9 +1,10 @@
 class OfficecliBundled < Formula
-  desc "AI-friendly CLI for Office documents (.docx, .xlsx, .pptx)"
-  homepage "https://officecli.ai"
+  desc "Read, edit, and automate Office documents (.docx, .xlsx, .pptx)"
+  homepage "https://github.com/iOfficeAI/OfficeCLI"
   url "https://github.com/iOfficeAI/OfficeCLI/archive/refs/tags/v1.0.165.tar.gz"
   sha256 "48f2c90c02b0277fa0fb774a73fc9e58ad3218b2a4e27ecbfc51969b53bc2b89"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
@@ -18,46 +19,37 @@ class OfficecliBundled < Formula
   depends_on "brotli"
 
   on_linux do
-    depends_on "icu4c@78"
+    depends_on "icu4c@79"
     depends_on "libunwind"
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
 
   conflicts_with "officecli", because: "both install an `officecli` binary"
 
+  deny_network_access!
+
+  def fetch
+    system "dotnet", "restore", "src/officecli/officecli.csproj", "--use-current-runtime"
+  end
+
   def install
-    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
-    # .NET's user-scoped named mutexes need a writable runtime directory on Linux.
-    ENV["XDG_RUNTIME_DIR"] = buildpath
+    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "true"
 
     dotnet = Formula["dotnet@10"]
-    arch = Hardware::CPU.arm? ? "arm64" : "x64"
-    os = OS.mac? ? "osx" : "linux"
-
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
-      --runtime #{os}-#{arch}
       --self-contained
-      --output #{buildpath}/dist
+      --no-restore
+      --output #{libexec}
+      --use-current-runtime
+      -p:DebugType=embedded
+      -p:EnableCompressionInSingleFile=true
       -p:Version=#{version}
     ]
-
     system "dotnet", "publish", "src/officecli/officecli.csproj", *args
-
-    if OS.mac?
-      bin.install buildpath/"dist/officecli"
-    else
-      libexec.install buildpath/"dist/officecli"
-      brew_libs = [
-        formula_opt_lib("brotli"),
-        formula_opt_lib("icu4c@78"),
-        formula_opt_lib("openssl@3"),
-      ].join(":")
-      (bin/"officecli").write_env_script libexec/"officecli",
-                                         LD_LIBRARY_PATH: "#{brew_libs}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    end
+    bin.install_symlink libexec/"officecli"
   end
 
   test do
