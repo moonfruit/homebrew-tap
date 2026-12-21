@@ -1,8 +1,8 @@
 class SonarqubeMcpServer < Formula
   desc "Code quality and security tools for AI agents via SonarQube"
   homepage "https://github.com/SonarSource/sonarqube-mcp-server"
-  url "https://github.com/SonarSource/sonarqube-mcp-server/archive/refs/tags/1.34.0.5518.tar.gz"
-  sha256 "4f922b2d1bb3a8b937e3feddf8bfa6fcb0b53f7ab3dab6c3473bd4e6f752d506"
+  url "https://github.com/SonarSource/sonarqube-mcp-server/archive/refs/tags/1.35.0.6306.tar.gz"
+  sha256 "bf31f1bf22e8c6e9c4ea9bb0ef54f818bd06cbc02d2dd82ccc659641858445bc"
   license :cannot_represent # Sonar Source-Available License v1.0
 
   livecheck do
@@ -23,6 +23,7 @@ class SonarqubeMcpServer < Formula
   depends_on "openjdk"
 
   def install
+    ENV.delete "CI" # Upstream requires private Artifactory credentials when CI is set.
     ENV["JAVA_HOME"] = Language::Java.java_home
     java_major = Formula["openjdk"].version.major
     inreplace "build.gradle.kts", "JavaLanguageVersion.of(21)", "JavaLanguageVersion.of(#{java_major})"
