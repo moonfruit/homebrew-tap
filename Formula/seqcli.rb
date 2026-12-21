@@ -13,11 +13,11 @@ class Seqcli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "efeda6032ef2997769557242fe21853097e49a1787c593cf9bcdd9c28fa93c43"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9240f647d835fcd7492c94577fb9f4e2c6747809bca2eeebb1b12039f9f12252"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b3d26e2c77b06904c44db2b5447dba47a045fd0ed44d562ce7946973652e7567"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "647a19a90710c2f88e397fa33d3f1832c22030ba983f56d7f62adfe16ac5048a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2000a998122540b3e5b5085025b9055da405db8fff69ff00abb1fd67e3d9d45d"
+    manifest_sha256 "b7546facd756f25b157dbfb66fadc324b7239acce5670c363b9259f2470a810d"
+    sha256 cellar: :any, arm64_golden_gate: "195a2a34c55e7c52bab8c79ff3b1b9ee273f4b34248731236a6e9e41aa672ace"
+    sha256 cellar: :any, arm64_tahoe:       "6bd9db1a758a90a0d3266c862c7567c8cfc3a94f964c9163e23811b07abd68a9"
+    sha256 cellar: :any, arm64_linux:       "c41e0ee770249ba480dc5b3577f039ea45c537211cbb17c8532fa5c3ee144cc5"
+    sha256 cellar: :any, x86_64_linux:      "e3cb68432097e6a12343e9d7ee14cf70a7de80661165e31650a41820e340d631"
   end
 
   depends_on "dotnet@10" => :build
