@@ -296,7 +296,7 @@ and on macOS they are available for Apple Silicon only.
 
 - **Homepage**: [lsof](https://github.com/lsof-org/lsof)
 - **Repository**: [lsof-org/lsof](https://github.com/lsof-org/lsof)
-- **Description**: Utility to list open files with CJK/UTF-8 wide-char fix
+- **Description**: Lists open files with corrected CJK/UTF-8 display widths. Installs `lsof` and conflicts with the `lsof` formula.
 
 #### 🗜️ sevenzip-full
 

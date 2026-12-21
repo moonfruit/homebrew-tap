@@ -292,7 +292,7 @@ Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle）�
 
 - **主页**：[lsof](https://github.com/lsof-org/lsof)
 - **仓库**：[lsof-org/lsof](https://github.com/lsof-org/lsof)
-- **简介**：列出打开文件的工具，修复了 CJK/UTF-8 宽字符显示问题
+- **简介**：列出打开的文件，修复了 CJK/UTF-8 宽字符显示问题。提供 `lsof` 命令，与官方 `lsof` 冲突。
 
 #### 🗜️ sevenzip-full
 

@@ -16,12 +16,12 @@ class LsofWchar < Formula
     sha256 cellar: :any,                 x86_64_linux:      "ce285382fcb3d8cf09c55efa6d42fdacb52c35f40b7613c316cc0b48884395f8"
   end
 
-  keg_only :versioned_formula
-
   on_linux do
     depends_on "groff" => :build
     depends_on "libtirpc"
   end
+
+  conflicts_with "lsof", because: "both install `lsof` binaries"
 
   # Fix segfault when epoll fdinfo is unavailable, e.g. inside a container
   patch do
@@ -37,6 +37,8 @@ class LsofWchar < Formula
   #   - teach safestrlen()/safestrprtn() to handle printable multibyte chars
   #   - size/print the COMMAND and TASKCMD columns by East Asian display width
   patch :DATA
+
+  deny_network_access!
 
   def install
     if OS.mac?
