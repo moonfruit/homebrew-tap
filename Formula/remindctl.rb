@@ -1,8 +1,8 @@
 class Remindctl < Formula
   desc "Fast CLI for Apple Reminders"
   homepage "https://github.com/openclaw/remindctl"
-  url "https://github.com/openclaw/remindctl/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "1f19180b5a390bc4288da23526075deee425a1abd7842a05a5ae27f11e8ed7ba"
+  url "https://github.com/openclaw/remindctl/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "3b688f8037ae1a5979ebff0833974ca0024d497fa1183b72bb136af4ded983e3"
   license "MIT"
 
   bottle do
