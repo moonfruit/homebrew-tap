@@ -109,6 +109,12 @@ jobs:
           echo "formulae=${formulae# }" >>"$GITHUB_OUTPUT"
           echo "new=${new# }" >>"$GITHUB_OUTPUT"
 
+          # Limit the 1.4.8-moonfruit migration exception to btop-glob in #1312.
+          if [[ "$GITHUB_REF" == refs/pull/1312/merge &&
+                "$(git diff --no-renames --name-only "$base" HEAD -- Formula Casks)" == Formula/btop-glob.rb ]]; then
+            echo "reset_btop_scheme=true" >>"$GITHUB_OUTPUT"
+          fi
+
       - name: Test formulae without bottles
         if: steps.no-bottle.outputs.formulae != ''
         env:
@@ -137,7 +143,9 @@ jobs:
           echo "::add-mask::${base64_token}"
           echo "token=${base64_token}" >> "${GITHUB_OUTPUT}"
 
-      - run: brew test-bot --only-formulae --only-json-tab --root-url=https://ghcr.io/v2/moonfruit/bottle
+      - run: >-
+          brew test-bot --only-formulae --only-json-tab --root-url=https://ghcr.io/v2/moonfruit/bottle
+          ${{ steps.no-bottle.outputs.reset_btop_scheme == 'true' && '--except=version_scheme' || '' }}
         if: github.event_name == 'pull_request' && steps.no-bottle.outputs.formulae == ''
         env:
           HOMEBREW_DOCKER_REGISTRY_TOKEN: ${{ steps.base64-encode.outputs.token }}
