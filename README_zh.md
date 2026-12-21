@@ -298,7 +298,7 @@ Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle）�
 
 - **主页**：[7-Zip](https://7-zip.org)
 - **仓库**：[ip7z/7zip](https://github.com/ip7z/7zip)
-- **简介**：支持 RAR 的 7-Zip 文件归档工具（安装 `7zz`，与 `sevenzip` 冲突）
+- **简介**：支持解压 RAR 的 7-Zip。安装 `7z`、`7za`、`7zr` 和 `7zz`，前三个命令会覆盖 `p7zip` 已有的链接。与官方 `sevenzip` 冲突。
 
 #### 🔧 uutils-selected
 

@@ -302,7 +302,7 @@ and on macOS they are available for Apple Silicon only.
 
 - **Homepage**: [7-Zip](https://7-zip.org)
 - **Repository**: [ip7z/7zip](https://github.com/ip7z/7zip)
-- **Description**: 7-Zip file archiver with RAR support (installs `7zz`, conflicts with `sevenzip`)
+- **Description**: 7-Zip with RAR extraction. Installs `7z`, `7za`, `7zr` and `7zz`, replacing the first three command links if `p7zip` is already linked. Conflicts with `sevenzip`.
 
 #### 🔧 uutils-selected
 
