@@ -298,12 +298,6 @@ and on macOS they are available for Apple Silicon only.
 - **Repository**: [lsof-org/lsof](https://github.com/lsof-org/lsof)
 - **Description**: Utility to list open files with CJK/UTF-8 wide-char fix
 
-#### 🗜️ p7zip-full
-
-- **Homepage**: [p7zip](https://github.com/p7zip-project/p7zip)
-- **Repository**: [p7zip-project/p7zip](https://github.com/p7zip-project/p7zip)
-- **Description**: Command-line version of 7-Zip, high compression ratio file archival tool
-
 #### 🗜️ sevenzip-full
 
 - **Homepage**: [7-Zip](https://7-zip.org)
