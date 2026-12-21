@@ -294,12 +294,6 @@ Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle）�
 - **仓库**：[lsof-org/lsof](https://github.com/lsof-org/lsof)
 - **简介**：列出打开文件的工具，修复了 CJK/UTF-8 宽字符显示问题
 
-#### 🗜️ p7zip-full
-
-- **主页**：[p7zip](https://github.com/p7zip-project/p7zip)
-- **仓库**：[p7zip-project/p7zip](https://github.com/p7zip-project/p7zip)
-- **简介**：7-Zip 的命令行版本，高压缩率文件归档工具
-
 #### 🗜️ sevenzip-full
 
 - **主页**：[7-Zip](https://7-zip.org)
