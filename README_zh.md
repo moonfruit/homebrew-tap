@@ -30,6 +30,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 
 ### 应用与工具
 
+#### 🎨 aseprite
+
+- **主页**：[Aseprite](https://www.aseprite.org/)
+- **仓库**：[aseprite/aseprite](https://github.com/aseprite/aseprite)
+- **简介**：像素画与动画编辑器，支持 macOS（Apple Silicon 和 Intel）及 Linux（x86_64）。在本机编译供个人使用，[Aseprite 用户许可协议](https://github.com/aseprite/aseprite/blob/main/EULA.txt) 禁止分发编译产物。
+
 #### 🌐 browse
 
 - **主页**：[browse](https://github.com/anomalyco/browse)

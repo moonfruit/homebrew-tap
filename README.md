@@ -32,6 +32,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 
 ### Applications & Tools
 
+#### 🎨 aseprite
+
+- **Homepage**: [Aseprite](https://www.aseprite.org/)
+- **Repository**: [aseprite/aseprite](https://github.com/aseprite/aseprite)
+- **Description**: Pixel art and animation editor for macOS (Apple Silicon and Intel) and Linux (x86_64). Built locally for personal use. The [Aseprite EULA](https://github.com/aseprite/aseprite/blob/main/EULA.txt) prohibits redistribution of compiled builds.
+
 #### 🌐 browse
 
 - **Homepage**: [browse](https://github.com/anomalyco/browse)
