@@ -7,8 +7,11 @@ class CspellLsp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "ba59d200eb654fa6f48914619c2062887078cd3537c487671a90c4bb35045440"
-    sha256 cellar: :any_skip_relocation, all: "3861c2c3f9c7b4b7fe4a5856e5cdf1744caa36136c9fcf6dec8e623cde5b03b5"
+    manifest_sha256 "b6892519affc2ef06132c3f86848976097f69ebff686b1e78658a5b16406d39f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3c3abadbde580cfc330063f31e54f5c54e4af868ba3b3fbb8350c9aae3142dcb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c3abadbde580cfc330063f31e54f5c54e4af868ba3b3fbb8350c9aae3142dcb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b6139a3b32e778f9e122264a513248685e35f46a61c2f691b444e35a21144a2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8b6139a3b32e778f9e122264a513248685e35f46a61c2f691b444e35a21144a2"
   end
 
   depends_on "node"
