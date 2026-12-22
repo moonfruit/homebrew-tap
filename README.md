@@ -399,6 +399,12 @@ and on macOS they are available for Apple Silicon only.
 - **Repository**: N/A
 - **Description**: Command-line client for LazyCat MicroServer
 
+#### 📝 lemminx
+
+- **Homepage**: [Eclipse LemMinX](https://github.com/eclipse-lemminx/lemminx)
+- **Repository**: [redhat-developer/vscode-xml](https://github.com/redhat-developer/vscode-xml)
+- **Description**: Standalone XML language server for Neovim and other LSP clients. No Java or VS Code required.
+
 ### Adopted from homebrew/cask
 
 homebrew/cask disabled the casks below on 2026-09-01 with `because: :fails_gatekeeper_check`.
