@@ -4,6 +4,7 @@ class Ccstatusline < Formula
   url "https://registry.npmjs.org/ccstatusline/-/ccstatusline-2.2.34.tgz"
   sha256 "4052d19f8703777e0ad354f17a31ba7466b88fcb9bf2c992965aa7e34d5fdf81"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
@@ -14,12 +15,13 @@ class Ccstatusline < Formula
 
   def install
     system "npm", "install", *std_npm_args
+
     libexec.glob("bin/*").each do |f|
       script_name = File.basename(f)
       (bin/script_name).write <<~BASH
         #!/usr/bin/env bash
         if command -v bun &>/dev/null; then
-          exec bun run "#{libexec}/bin/#{script_name}" "$@"
+          exec bun --bun --no-install "#{libexec}/bin/#{script_name}" "$@"
         else
           exec "#{libexec}/bin/#{script_name}" "$@"
         fi
