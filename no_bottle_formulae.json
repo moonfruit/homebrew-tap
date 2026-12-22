@@ -5,6 +5,7 @@
   "gwt@2.5",
   "gwt@2.6",
   "gwt@2.7",
+  "lombok",
   "truffleruby",
   "wlp-webprofile11",
   "wlp-webprofile8"
