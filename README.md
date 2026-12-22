@@ -160,6 +160,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: N/A
 - **Description**: MCP server for Z.AI image and video analysis
 
+#### 🔤 cspell-lsp
+
+- **Homepage**: [cspell-lsp](https://github.com/vlabo/cspell-lsp)
+- **Repository**: [vlabo/cspell-lsp](https://github.com/vlabo/cspell-lsp)
+- **Description**: Language server for spell checking source code with CSpell
+
 #### 📝 marksman-bundled
 
 - **Homepage**: [Marksman](https://github.com/artempyanykh/marksman)

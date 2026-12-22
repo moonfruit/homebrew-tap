@@ -158,6 +158,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：N/A
 - **简介**：Z.AI 图片与视频分析的 MCP 服务器
 
+#### 🔤 cspell-lsp
+
+- **主页**：[cspell-lsp](https://github.com/vlabo/cspell-lsp)
+- **仓库**：[vlabo/cspell-lsp](https://github.com/vlabo/cspell-lsp)
+- **简介**：基于 CSpell 的源代码拼写检查语言服务器
+
 #### 📝 marksman-bundled
 
 - **主页**：[Marksman](https://github.com/artempyanykh/marksman)
