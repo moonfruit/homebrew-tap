@@ -76,6 +76,7 @@ jobs:
           fi
           mv "${sandbox_rb}.new" "${sandbox_rb}"
 
+      # Source-only formulae such as Aseprite cannot redistribute binaries.
       # `brew test-bot` checks the linkage of a poured bottle, which does not
       # match how prebuilt formulae without bottles are installed, and ignores
       # failures of formulae without bottles for the current version.
@@ -123,6 +124,11 @@ jobs:
             else
               brew audit --formula --online --git --skip-style "${GITHUB_REPOSITORY}/${formula}"
             fi
+            incompatible="$(brew ruby -e 'puts Formulary.factory(ARGV.fetch(0)).incompatible?' "${GITHUB_REPOSITORY}/${formula}")"
+            if [[ "$incompatible" == true ]]; then
+              echo "Skipping install and test of ${formula} on this unsupported platform."
+              continue
+            fi
             brew install --include-test "${GITHUB_REPOSITORY}/${formula}"
             brew test --verbose "${GITHUB_REPOSITORY}/${formula}"
           done
@@ -143,7 +149,7 @@ jobs:
           HOMEBREW_DOCKER_REGISTRY_TOKEN: ${{ steps.base64-encode.outputs.token }}
 
       - name: Upload bottles as artifact
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.no-bottle.outputs.formulae == ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bottles_${{ matrix.os }}
