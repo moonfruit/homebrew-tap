@@ -166,8 +166,8 @@ brew untap moonfruit/tap        # 完全移除 tap
 
 #### 🔤 cspell-lsp
 
-- **主页**：[cspell-lsp](https://github.com/vlabo/cspell-lsp)
-- **仓库**：[vlabo/cspell-lsp](https://github.com/vlabo/cspell-lsp)
+- **主页**：[cspell-lsp](https://github.com/moonfruit/cspell-lsp)
+- **仓库**：[moonfruit/cspell-lsp](https://github.com/moonfruit/cspell-lsp)
 - **简介**：基于 CSpell 的源代码拼写检查语言服务器
 
 #### 📝 marksman-bundled

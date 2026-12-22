@@ -168,8 +168,8 @@ brew untap moonfruit/tap        # remove the tap entirely
 
 #### 🔤 cspell-lsp
 
-- **Homepage**: [cspell-lsp](https://github.com/vlabo/cspell-lsp)
-- **Repository**: [vlabo/cspell-lsp](https://github.com/vlabo/cspell-lsp)
+- **Homepage**: [cspell-lsp](https://github.com/moonfruit/cspell-lsp)
+- **Repository**: [moonfruit/cspell-lsp](https://github.com/moonfruit/cspell-lsp)
 - **Description**: Language server for spell checking source code with CSpell
 
 #### 📝 marksman-bundled
