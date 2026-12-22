@@ -194,6 +194,13 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：[gwtproject/gwt](https://github.com/gwtproject/gwt)
 - **简介**：Google Web Toolkit（多版本并存，keg-only），按所需的旧 Java 项目挑选对应版本
 
+#### ☕ lombok
+
+- **主页**：[Project Lombok](https://projectlombok.org/)
+- **仓库**：[projectlombok/lombok](https://github.com/projectlombok/lombok)
+- **简介**：通过注解生成 Java 样板代码，提供 `lombok` 命令和供 Eclipse JDT LS 使用的 Java Agent。
+  升级后 JAR 路径保持不变，位于 `$(brew --prefix)/opt/lombok/libexec/lombok.jar`。
+
 ### 语言运行时
 
 Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle），在 macOS 上仅支持 Apple Silicon。

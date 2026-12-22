@@ -196,6 +196,13 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [gwtproject/gwt](https://github.com/gwtproject/gwt)
 - **Description**: Google Web Toolkit (versioned, keg-only). Pick the version matching the Java/legacy project you need
 
+#### ☕ lombok
+
+- **Homepage**: [Project Lombok](https://projectlombok.org/)
+- **Repository**: [projectlombok/lombok](https://github.com/projectlombok/lombok)
+- **Description**: Generate Java boilerplate from annotations. Includes the `lombok` CLI.
+  The Java agent for Eclipse JDT LS stays at `$(brew --prefix)/opt/lombok/libexec/lombok.jar` across upgrades.
+
 ### Language Runtimes
 
 Oracle GraalVM runtimes. They are shipped as prebuilt archives (no bottles),
