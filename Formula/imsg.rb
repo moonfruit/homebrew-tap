@@ -7,9 +7,9 @@ class Imsg < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "4a07cb732864f9b97036be8a3314c8eea1bb5f80f5d72da0334e1eb5b29cd185"
-    sha256 arm64_golden_gate: "40c5ecf3bbd738a6fe7a0f83358e47706c8072b5a4708570642d71c5fe90571a"
-    sha256 arm64_tahoe:       "2ff5cf3f17ce248b5615fcadd200c317c45124132beb0bdfb78e77f6c519db58"
+    manifest_sha256 "53d982716d3d21f0f742da29b53d2c973e05c16b62e3f43d1fbb04e9d30bbbae"
+    sha256 arm64_golden_gate: "8b41f5a0e9d5dc6ca679819c55c94bfac3fafec9ae082c104c61bc324e2c4b5e"
+    sha256 arm64_tahoe:       "d7dbbebb71b3b8ba6ffb471cdc4ea8eb5e358327690cd6f1de3588fd62a290b6"
   end
 
   depends_on xcode: ["16.0", :build]
