@@ -3,5 +3,6 @@
   "float": "all",
   "hclient-cli": "all",
   "katrain": "all",
+  "lemminx": "all",
   "peach": "all"
 }
