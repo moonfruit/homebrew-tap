@@ -8,7 +8,8 @@ class Ccstatusline < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    sha256 cellar: :any_skip_relocation, all: "a2f925204bc1056db8c649dda60c6ffeb1f8e080b5b34f44b570755dfdd7418e"
+    manifest_sha256 "44be576ea24683ee2db50974f4abb359064e1c21460bc4e78a59357d078ac38b"
+    sha256 cellar: :any_skip_relocation, all: "2eecfa54f496c174d67f9ad87da9257c21d7964f69ca632ffcf497286349eaa4"
   end
 
   depends_on "node"
