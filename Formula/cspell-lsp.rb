@@ -5,6 +5,12 @@ class CspellLsp < Formula
   sha256 "1338db0080360e2e2cd9af7d0444553f1929adddf31a554dd1ba78997d1588af"
   license "GPL-3.0-only"
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "ba59d200eb654fa6f48914619c2062887078cd3537c487671a90c4bb35045440"
+    sha256 cellar: :any_skip_relocation, all: "3861c2c3f9c7b4b7fe4a5856e5cdf1744caa36136c9fcf6dec8e623cde5b03b5"
+  end
+
   depends_on "node"
 
   allow_network_access! :build
