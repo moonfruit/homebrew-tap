@@ -12,11 +12,11 @@ class SonarqubeMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "41817f4edd481461610920f730cc382e293bca64b4e1316558d6046d1376f711"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e732d6dfb284368978e60137d91f7f461dcbbe834bd622944fc4677e1631105d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e732d6dfb284368978e60137d91f7f461dcbbe834bd622944fc4677e1631105d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4327e2e826c588c30168cbc8931b5125429868d7081c64a94f73f32984591e86"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4327e2e826c588c30168cbc8931b5125429868d7081c64a94f73f32984591e86"
+    manifest_sha256 "dd5d5cedb35f2478d0bd86cca5bd7395e8d0251bc1989954ff2f0d1961add9d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9746068ea670195e58c3f9852fb0e55e03df9b24fb526b90cd2e78ebbe88abe7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9746068ea670195e58c3f9852fb0e55e03df9b24fb526b90cd2e78ebbe88abe7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "66a35c833d91a006a812b7f9553af381f928f16046807f9c464e8c5ab8a61bb3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "66a35c833d91a006a812b7f9553af381f928f16046807f9c464e8c5ab8a61bb3"
   end
 
   depends_on "gradle" => :build
