@@ -1,6 +1,6 @@
 cask "rebased" do
-  version "1.1.25"
-  sha256 "88cec671c15db97dc000fa60aa2cf879d3dd4aa371b2d7f2eadb1085dd2df4e2"
+  version "1.1.26"
+  sha256 "155e8ebfe86646345c4e524abb7467da9e7dfa9de44f328b8ffc37bf04ab8615"
 
   url "https://github.com/DetachHead/rebased/releases/download/#{version}/rebased-aarch64.dmg"
   name "rebased"
