@@ -7,11 +7,11 @@ class CspellLsp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "b6892519affc2ef06132c3f86848976097f69ebff686b1e78658a5b16406d39f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3c3abadbde580cfc330063f31e54f5c54e4af868ba3b3fbb8350c9aae3142dcb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c3abadbde580cfc330063f31e54f5c54e4af868ba3b3fbb8350c9aae3142dcb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b6139a3b32e778f9e122264a513248685e35f46a61c2f691b444e35a21144a2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8b6139a3b32e778f9e122264a513248685e35f46a61c2f691b444e35a21144a2"
+    manifest_sha256 "d8181fc5ef35b5f0d62ab66b46eaae5f0045370d36bf79575163bcf27136f1fe"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8b63e12546af935a7e454919bea5670f1008f24c8cf152047dbe962c51f2b96"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8b63e12546af935a7e454919bea5670f1008f24c8cf152047dbe962c51f2b96"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3ab5a70af32ce7903d46b22dbf4dfb558547420f3a2f4f5afb2b3e623efc7b73"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3ab5a70af32ce7903d46b22dbf4dfb558547420f3a2f4f5afb2b3e623efc7b73"
   end
 
   depends_on "node"
