@@ -94,6 +94,12 @@ Formula 和 Cask 都必须能通过 `brew livecheck` 正确获取上游版本。
 - 新增/删除 formula 或 cask 时，两份 README 都要同步增删对应条目
 - **`hghub`、`peach` 不列入 README**：两者保留在仓库中，但不要写进 README，也不要在后续同步中补回
 
+## Formula 与 Cask 文件权限
+
+- `Formula/*.rb` 和 `Casks/*.rb` 统一使用 `0644`。新建或重写文件后，必要时执行 `chmod 0644 <文件路径>`。
+- 脚本用临时文件替换原文件时，先给写好的临时文件设置 `0644`，再执行 `mv`。
+- 本地 `post-index-change` 钩子只在 Git 写入索引时触发。直接运行 `brew style`、`brew audit` 或 `brew bump-*-pr` 前先检查目标文件权限。
+
 ## Pre-commit Checklist
 
 提交前对改动文件依次跑：
