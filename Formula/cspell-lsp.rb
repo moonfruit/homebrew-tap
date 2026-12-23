@@ -1,8 +1,8 @@
 class CspellLsp < Formula
   desc "Language server for spell checking source code with CSpell"
   homepage "https://github.com/moonfruit/cspell-lsp"
-  url "https://registry.npmjs.org/@moonfruit/cspell-lsp/-/cspell-lsp-10.7.0.tgz"
-  sha256 "6679ff5deefb622f892e6c8746b2c7bbe41a975b362967b2cc7aee241fcdacb9"
+  url "https://registry.npmjs.org/@moonfruit/cspell-lsp/-/cspell-lsp-10.7.1.tgz"
+  sha256 "b747a5c79abaee1764662f133a78a92bf4bf29efb91e7d982e68aafd7abc074d"
   license "GPL-3.0-only"
 
   bottle do
