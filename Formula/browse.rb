@@ -7,11 +7,11 @@ class Browse < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "75e6baabd79aca2ab3607a5e4527a270edfdd39b385aa93113d89be590896a3b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "712ea38f5543171617a0b8eab76755f8022074f9aa4d60f4c6fca3e4e5ebd468"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e55c4ea3b52496f7c4ee5dd3e4097c421e15b527863d73ce5941670ba35cef9"
-    sha256 cellar: :any,                 arm64_linux:       "a2af34f560376fdc71f28c8fe3339b64dac5b69a76f30b184acba6eb12a781e5"
-    sha256 cellar: :any,                 x86_64_linux:      "37a6c50261249c08d793a9fa283bd5b9973a6b3545fd534e1f820016ef0d66da"
+    manifest_sha256 "b18cbdf761f63fbecd1ab3ef54131ae4ec25c15772409ae19e188aa0c72b8903"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98ddb5a8ae9eacdd54b3e0cad768891979f082a6126b37e9887dd6e10b6bd181"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a03d4e785bc0df6008b83c039b14c5a828e41e4775f705877b0af4265770892b"
+    sha256 cellar: :any,                 arm64_linux:       "c2cbc8d65f1390bc01e21a7a3ec733ae902221f629cfaafe00fe20a960591fa6"
+    sha256 cellar: :any,                 x86_64_linux:      "758aa8431a757e45de2f3b3a095ec5f007f3f302a147642cfc8022a8dfa607fc"
   end
 
   depends_on "rust" => :build
