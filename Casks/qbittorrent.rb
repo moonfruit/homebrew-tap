@@ -42,8 +42,8 @@ cask "qbittorrent" do
     EOS
   end
   on_linux do
-    version "5.3.1"
-    sha256 "4e1e70359f24b4accfba91dbd0d2bc5e5ce957d4ecb8fee8249adf942b436eda"
+    version "5.3.2"
+    sha256 "95ac2ee5c1b90a562fc240dcff1b65833ecb17e17451e4d30d192ff23f200bfd"
 
     livecheck do
       url "https://sourceforge.net/projects/qbittorrent/rss?path=/qbittorrent-#{os}"
