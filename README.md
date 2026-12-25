@@ -134,6 +134,13 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [moonfruit/quota-mux](https://github.com/moonfruit/quota-mux)
 - **Description**: HTTP service aggregating subscription quotas of several providers for T3 Code
 
+#### 💬 t3code-frontend
+
+- **Homepage**: [T3 Code](https://github.com/pingdotgg/t3code)
+- **Repository**: [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
+- **Description**: Custom T3 Code frontend with per-reply model IDs and compact account labels
+- **Setup**: In T3 Code, open **View → Use Custom Frontend…** and select the folder printed by `echo "$(brew --prefix)/var/t3code-frontend"`. This folder persists across upgrades and remains after uninstall.
+
 ### Programming Tools
 
 #### 💻 impl
