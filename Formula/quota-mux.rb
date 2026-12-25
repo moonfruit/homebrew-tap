@@ -8,11 +8,11 @@ class QuotaMux < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "7c19829766e184ce3c65e90ee69bd45954e4e85a5d54923e3828beb48e889152"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d1484f562c6cf361a7412edab24f381c778e8c0c9e12f93a546a4d5bb2a5d2b1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1484f562c6cf361a7412edab24f381c778e8c0c9e12f93a546a4d5bb2a5d2b1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "af3ce3e00553312dbbfb069f201f8ddfa04ae538fe8c6395b7a185496d4b5ab1"
-    sha256 cellar: :any,                 x86_64_linux:      "f13f6ac5ee2f9ed5cf8a97578f673aaab6af9a9a830fa482066eaa241d9c5ec3"
+    manifest_sha256 "9b7077e7a0397cec82c9856ef1199a246b595b6bc11c1b0f2b90eaebbed07703"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9c4da9cefaa816846d7770d9d2551cf96d41a7e616722a562ad64c4afc237a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d9c4da9cefaa816846d7770d9d2551cf96d41a7e616722a562ad64c4afc237a0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bdb62de4288dc284ffadd2c55a10985fdd12d758b27f8aae797a279615af4296"
+    sha256 cellar: :any,                 x86_64_linux:      "e4e5174ca2ab7e9b40284e5ef1a2842ecf151723b921ceb8a85fc74d0ca3747b"
   end
 
   depends_on "go" => :build
