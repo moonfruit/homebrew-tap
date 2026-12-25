@@ -411,6 +411,12 @@ and on macOS they are available for Apple Silicon only.
 - **Repository**: [redhat-developer/vscode-xml](https://github.com/redhat-developer/vscode-xml)
 - **Description**: Standalone XML language server for Neovim and other LSP clients. No Java or VS Code required.
 
+#### 📚 ima
+
+- **Homepage**: [Tencent ima](https://ima.qq.com/)
+- **Repository**: N/A
+- **Description**: AI assistant for organizing documents, searching your knowledge base and drafting text
+
 ### Adopted from homebrew/cask
 
 homebrew/cask disabled the casks below on 2026-09-01 with `because: :fails_gatekeeper_check`.
