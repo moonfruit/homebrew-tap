@@ -407,6 +407,12 @@ Oracle GraalVM 运行时。均以预编译压缩包分发（不提供 bottle）�
 - **仓库**：[redhat-developer/vscode-xml](https://github.com/redhat-developer/vscode-xml)
 - **简介**：适用于 Neovim 等 LSP 客户端的独立 XML 语言服务器，无需安装 Java 或 VS Code。
 
+#### 📚 ima
+
+- **主页**：[腾讯 ima](https://ima.qq.com/)
+- **仓库**：N/A
+- **简介**：用于整理资料、检索知识库和辅助写作的 AI 助手
+
 ### 从 homebrew/cask 接管
 
 以下 Cask 于 2026-09-01 被 homebrew/cask 以 `because: :fails_gatekeeper_check` 标记为 disabled。
