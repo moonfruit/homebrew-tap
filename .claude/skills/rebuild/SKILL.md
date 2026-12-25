@@ -4,7 +4,8 @@ description: >-
   Force a fresh bottle rebuild of a moonfruit/tap formula and ship it end to
   end: clears the formula's `bottle do` block down to a single `rebuild N`
   line, then branches, commits, pushes, opens a PR, and labels it `pr-pull`
-  once CI passes. Use whenever the user invokes `/rebuild <formula>` or asks to
+  once CI passes. Retry confirmed runner acquisition timeouts while waiting.
+  Use whenever the user invokes `/rebuild` or asks to
   rebuild / re-bottle / force a bottle rebuild of a formula in this tap. This
   is for re-bottling the SAME version (e.g. after a dependency or toolchain
   change) — NOT for upgrading a formula to a new version.
@@ -33,9 +34,8 @@ the `bottle do` block by hand.
 
 ## Hard rule
 
-If **any** step below fails, **STOP immediately** — do not run later steps —
-and report the failure to the user with the relevant output. This skill pushes
-branches and opens a real PR; a half-finished run is worse than a clean stop.
+Stop and report any failure except a confirmed runner acquisition timeout
+during step 8. Never add `pr-pull` until CI passes on the pushed SHA.
 
 ## Steps
 
@@ -108,22 +108,15 @@ gh pr create --repo moonfruit/homebrew-tap --base main \
   --body "Force a fresh bottle rebuild (\`rebuild <N>\`) of the current version."
 ```
 
-Capture the PR number from the URL `gh` prints (or `gh pr view --json number`).
+Record the PR number and the commit SHA you pushed (`git rev-parse HEAD`).
 
 ### 8. Monitor CI, then label
 
-Wait for every check to finish:
+Follow the [shared PR CI instructions](../pr-ci.md) on every attempt, including
+after a watch resumes. Keep retrying confirmed runner acquisition timeouts
+without a retry cap. Stay on the same PR and keep the same `rebuild N`.
 
-```bash
-gh pr checks <PR> --watch --interval 30
-```
-
-`--watch` blocks until no check is pending. If the command is cut off by the
-shell timeout before checks finish, simply run it again — it resumes from the
-current state. (If it reports "no checks" right after the PR is opened, wait
-~20s and retry; checks take a moment to register.)
-
-- **All checks pass** (`gh pr checks` exits 0): add the label so the online
+- **All checks pass** on the pushed SHA: add the label so the online
   bottle pipeline takes over:
 
   ```bash
@@ -134,9 +127,8 @@ current state. (If it reports "no checks" right after the PR is opened, wait
   will build the multi-platform bottles, write back the `sha256` lines, and
   merge the PR.
 
-- **Any check fails or errors**: do **NOT** add the `pr-pull` label. Report
-  which checks failed (include `gh pr checks <PR>` output and the PR URL) and
-  ask the user how they want to proceed.
+- **Other failure or blocked retry**: stop without labeling. Report the PR URL,
+  affected checks and the relevant error or annotation.
 
 ## Notes
 
