@@ -7,11 +7,11 @@ class ClaudeMem < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "b46b9a680d6aff0419721e5d51e63fa1dcb102f579026741f961043efbfdfc1a"
-    sha256               arm64_golden_gate: "50f09ab834f8a2fbdd4ea3b5cef037882f0647a378cd0d96a20d1392fadba73c"
-    sha256               arm64_tahoe:       "50f09ab834f8a2fbdd4ea3b5cef037882f0647a378cd0d96a20d1392fadba73c"
-    sha256 cellar: :any, arm64_linux:       "3448c5b464620f3c00226222470e71226f7031f1aa172ae3c90d4959919b8ea7"
-    sha256 cellar: :any, x86_64_linux:      "daa91a57fe660cdb769b40ee0c2a5d558e6ab4350bcda5529e35c982fcd50140"
+    manifest_sha256 "26666ec1cafb9115d7a97d266c25df0c90ee12ffbe76174d900408fb5f8e8e6e"
+    sha256               arm64_golden_gate: "3a9ff14973d2cf72946f44af568f94cd17c8c82c29aad8245c84b49888b0159b"
+    sha256               arm64_tahoe:       "3a9ff14973d2cf72946f44af568f94cd17c8c82c29aad8245c84b49888b0159b"
+    sha256 cellar: :any, arm64_linux:       "edee1df59f55c064932b8aad4e5db979e1b19c8d0cdc4c6d012d8d994a70d963"
+    sha256 cellar: :any, x86_64_linux:      "04788b6ac8794c92aeae19cc9001942f8cacb607591b3027e28e1a16523a90bf"
   end
 
   depends_on "node"
