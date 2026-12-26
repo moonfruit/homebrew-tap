@@ -1,47 +1,35 @@
 ---
 name: publish
 description: >-
-  Ship an already-edited moonfruit/tap formula or cask end to end: commit the
-  working-tree change, push a branch, open a PR, watch CI, and then route by
-  artifact type — label a formula PR `pr-pull` (online CI builds bottles, writes
-  back the `sha256` lines, and merges), or merge a cask PR directly. Retry
-  confirmed runner acquisition timeouts and report other CI failures.
-  Use whenever the user runs `/publish` or asks to publish / ship /
-  release / open a release PR for a formula or cask in this tap. This assumes the
-  file is ALREADY edited (url/version/sha256 in place) — it does NOT bump the
-  version itself; for re-bottling the SAME version use the `rebuild` skill.
+  Publish an already-edited moonfruit/tap formula or cask. Commit, push,
+  open a PR, diagnose failed checks, automatically rerun transient failures
+  until CI passes or needs intervention. On green, use `pr-pull` for bottled
+  formulae and directly merge casks and formulae without bottles.
+  Use for `$publish`, `/publish` or a request to ship an edited package in
+  this tap. Use `rebuild` for a fresh bottle of an unchanged formula.
 ---
 
 # publish — ship an edited formula or cask through CI
 
-This skill takes a formula or cask whose file you have **already edited**
-(new `version`/`url`/`sha256`, or any other change) and drives it through the
-tap's release flow. It never edits the package's own content — that is done
-before the skill runs. Its job is the mechanical, error-prone part: branch,
-commit, push, PR, watch CI, and route correctly afterwards.
-
-The two routes differ because of how the tap's CI is wired (see
-`.github/workflows/`):
-
-- **Formula** → bottles. `tests.yml` builds bottles on the PR, but they are only
-  published when the PR is labeled `pr-pull`: `publish.yml` then runs
-  `brew pr-pull`, which writes the `sha256` lines back into the formula and
-  merges to `main`. So a formula is finished by **adding the `pr-pull` label**,
-  not by merging it yourself.
-- **Cask** → no bottles. Once CI is green there is nothing to write back, so the
-  PR is finished by **merging it directly**.
-
-Formulae listed in `no_bottle_formulae.json` (and deleted formulae) still take
-the `pr-pull` label: `publish.yml` classifies them as `no-bottle` and merges
-without uploading bottles.
+Start with the prepared formula or cask. Leave its version, URL, checksums
+and implementation unchanged.
 
 The argument is the package name (e.g. `rmux` for `Formula/rmux.rb`). If no name
 was given, ask which package to publish.
 
-## Hard rule
+## Error handling
 
-Stop and report any failure except a confirmed runner acquisition timeout
-during step 6. Never add `pr-pull` or merge until CI passes on the pushed SHA.
+Diagnose each failure before deciding to stop. Automatically retry the
+failed operation when the evidence indicates a temporary problem that
+another attempt can resolve with the same inputs. Reassess every attempt
+without a fixed retry limit. Honor server retry delays and back off on
+repeated service errors. Stop on user cancellation, an unexplained failure,
+or a problem requiring changes to code, configuration, access or inputs.
+
+For Git and GitHub writes, first check whether the operation already took
+effect. Reuse an existing commit or PR and never duplicate a write whose
+outcome is still unknown. For CI jobs use the procedure in step 6.
+Only label or merge the same open PR after all applicable checks pass on the pushed SHA.
 
 ## Steps
 
@@ -58,8 +46,8 @@ ls Formula/<name>.rb 2>/dev/null && echo FORMULA
 ls Casks/<name>.rb Casks/**/<name>.rb 2>/dev/null && echo CASK
 ```
 
-- `Formula/<name>.rb` exists → **formula** route (label `pr-pull`).
-- `Casks/<name>.rb` (or under a subdir) exists → **cask** route (direct merge).
+- `Formula/<name>.rb` exists → **formula**.
+- `Casks/<name>.rb` (or under a subdir) exists → **cask**.
 - Neither exists → STOP and report (check the name).
 
 Confirm the working tree actually has the change to publish:
@@ -84,7 +72,9 @@ brew audit --strict --online moonfruit/tap/<name>   # add --new for a brand-new 
 
 For a formula you may also run `brew test moonfruit/tap/<name>`, but a
 source build can be slow — CI runs it regardless, so skipping it locally is
-fine if it is too slow. If `style` or `audit` fails, STOP and report.
+fine if it is too slow. Retry transient failures such as an upstream outage
+during online audit. Resolve all checks before committing. Report any
+remaining style, audit or test defect and stop.
 
 ### 3. Pick the version and branch
 
@@ -105,9 +95,8 @@ Call this `<version>`. Choose the branch:
 
 ### 4. Commit
 
-Stage only the target file (plus any required `audit_exceptions/` or
-`no_bottle_formulae.json` change), per
-the one-package-per-commit convention:
+Stage only the package change and its required metadata or README updates.
+Keep both paths of a rename in the same commit.
 
 ```bash
 git add Formula/<name>.rb        # or the Casks/ path
@@ -120,6 +109,9 @@ Use `<name> <version>` for a version bump or new file. For a non-version change
 
 ### 5. Push and open the PR
 
+In T3 Code use `pull_request_create` with base `main` and the release branch
+as head. Outside T3 use the commands below.
+
 ```bash
 git push -u origin <branch>
 gh pr create --repo moonfruit/homebrew-tap --base main --head <branch> \
@@ -131,52 +123,52 @@ Record the PR number and the commit SHA you pushed (`git rev-parse HEAD`).
 
 ### 6. Watch CI
 
-Follow the [shared PR CI instructions](../pr-ci.md) on every attempt, including
-after a watch resumes. Keep retrying confirmed runner acquisition timeouts
-without a retry cap. Proceed to 7a only on green. For other failures go to 7b.
+Apply the **publish** policy in the [shared PR CI instructions](../pr-ci.md)
+on every attempt and watch wake. Automatically rerun eligible jobs, including
+confirmed runner acquisition timeouts. Continue until the same SHA is green
+(7a) or a failure needs intervention (7b).
 
-### 7a. CI green → route by artifact
+### 7a. CI green → publish according to bottle requirements
 
-- **Formula** (or a mixed PR that contains any formula): add the label so the
-  online bottle pipeline takes over, then report.
+Classify the PR's changed packages using the **pushed SHA**, even if the
+local checkout has switched branches. Read `no_bottle_formulae.json` at that
+SHA, e.g. `git show <pushed-sha>:no_bottle_formulae.json`. A listed or deleted
+formula needs no bottle. Every other formula needs one, even when its
+`bottle do` block is absent. For a rename use the destination path. Stop if
+classification is uncertain or the PR mixes bottled and unbottled formulae.
 
-  ```bash
-  gh pr edit <PR> --add-label pr-pull
-  ```
+Immediately before either action, including any retry, repeat the final
+verification in step 6. Respect required reviews and merge protections.
+If `pr-pull` is already present, check the publication status and avoid
+starting a second release.
 
-  Tell the user the PR is green and labeled `pr-pull`; `publish.yml` will build
-  the multi-platform bottles, write back the `sha256` lines, and merge.
+- **Only casks and/or formulae without bottles** — merge directly without
+  `pr-pull`. In T3 Code use `pull_request_merge` with the PR number,
+  `expectedHeadSha` set to the pushed SHA and `method: "squash"`. Outside T3
+  use `gh pr merge <PR> --squash --delete-branch --match-head-commit <pushed-sha>`.
+  For a multi-commit PR with one commit per package, use rebase instead of
+  squash. Confirm the PR is merged before reporting success.
+- **Bottled formulae, with or without casks** — add `pr-pull` once and let
+  `publish.yml` publish the bottles, write checksums and merge. In T3 Code
+  use `pull_request_update` with the PR number and `addLabels: ["pr-pull"]`.
+  Outside T3 use `gh pr edit <PR> --add-label pr-pull`. Confirm the label,
+  leave it in place and report publication as triggered until merge is verified.
+  Never merge these PRs directly or toggle the label to restart publication.
 
-- **Cask**: nothing to write back, so merge directly and report.
+Report the PR URL, CI result and action taken.
 
-  ```bash
-  gh pr merge <PR> --squash --delete-branch --match-head-commit <pushed-sha>
-  ```
+### 7b. Intervention required
 
-### 7b. CI failed → investigate, then STOP
-
-Do **not** add `pr-pull` or merge. Use the failing job's diagnostics from
-step 6 (`ci_logs` or, outside T3, `gh run view <run-id> --log-failed`).
-Summarize for the user:
-
-- which stage broke — `brew test-bot` audit (`--only-tap-syntax`), test
-  (`--only-formulae` test step), or bottle build — and on which platform
-  (macOS / `ubuntu` arm / x86);
-- the specific error lines and your best read of the root cause;
-- the PR URL.
-
-Then STOP and ask how they want to proceed. Fixing usually means editing the
-file, amending the commit, and `git push --force-with-lease` — which re-triggers
-CI; you can re-enter at step 6 once the user has decided.
+Stop without labeling or merging. Report the PR URL, affected platform and
+step (including a no-bottle `brew install` or `brew test`), the relevant log
+lines or annotations, and why another attempt cannot resolve the issue or
+the cause remains unclear. Ask how to proceed before modifying the package.
+If a fix is authorized and pushed, record the new SHA and restart step 6.
 
 ## Notes
 
 - One package per PR, single commit. Branch `publish-<name>-<version>` when
   starting from `main`; otherwise the current feature branch is fine.
-- Formula finishes via the `pr-pull` **label** (CI merges); cask finishes via
-  **direct merge**. A mixed formula+cask PR goes the `pr-pull` route, because the
-  formula still needs its bottle `sha256` written back.
-- This skill never edits the package body and never runs `brew bottle` locally —
-  bottles are built only by the online `pr-pull` CI.
+- This skill never edits the package body or runs `brew bottle` locally.
 - For re-bottling the same version (no content change), use the `rebuild` skill
   instead.

@@ -124,7 +124,7 @@ brew test moonfruit/tap/<name>           # formula 才有
 
 ### Formula 升级 / 新增
 
-线上 CI 负责构建 bottle，所以 Formula 走 `pr-pull` 流程：
+需要构建 bottle 的 Formula 走 `pr-pull` 流程，由线上 CI 构建并发布 bottle。
 
 1. 改 Formula（版本号、`url`、`sha256`、依赖等）
 2. `git commit`（每个 formula 一个提交）
@@ -136,7 +136,7 @@ brew test moonfruit/tap/<name>           # formula 才有
 
 ### 无 bottle 的 Formula
 
-只需解压/复制预构建包、无需编译的 formula 列入 `no_bottle_formulae.json`，且不带 `bottle do` 块。删除 formula 同理。流程同上，打 `pr-pull` 标签后 `publish.yml` 识别为 `no-bottle`，跳过 bottle 上传直接合并。
+只需解压或复制预构建包、无需编译的 Formula 列入 `no_bottle_formulae.json`，且不带 `bottle do` 块。以 PR 当前提交的清单为准。清单内的 Formula 在 CI 和 Review 通过后直接合并，无需 `pr-pull` 标签。删除 Formula 同理。新建或更名的 Formula 即使还没有 `bottle do` 块，只要未列入清单，仍需构建 bottle。
 
 - 转为无 bottle：同一提交里删掉 `bottle do` 块并加入清单；反之从清单移除后走正常 `pr-pull`
 - 同一 PR 不能混合有 bottle 和无 bottle（含删除）的 formula，`publish.yml` 会拒绝
@@ -155,4 +155,4 @@ Cask 不产 bottle，流程更短：
 
 ### 同 PR 内 Formula + Cask 混合
 
-只有在强相关时才这样做；这种 PR 仍按 Formula 流程走 `pr-pull`（因为有 Formula 需要回写 bottle sha256），不要为了 Cask 的"直接合并"流程把它从 PR 里拆出去。
+只有在强相关时才合并到同一 PR。按 Formula 是否需要构建 bottle 决定发布方式。需要则打 `pr-pull` 标签，无需则直接合并。
