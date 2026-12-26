@@ -15,11 +15,11 @@ class Swipt < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "8d7ee33f89a634dc48f9eb261828e0c07cd45a41886d80bde37f6cf9aeee6cc9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed1f267f97cfa5cc255c93148d675dbd357e950896158150e3acfafda2aec053"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4644ebb5679f00c9d866374faac9918fa2d979e5a03b3ec12c3d31481e85eff8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b851120fda323a1a3c216773551ceec242680d3cf5adaca176883085b91b406"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4b59c58261b0cf48d6ff3262b2d9a9adfc207cea03af13142fc6ef37b034bd8a"
+    manifest_sha256 "4ede9518d4e90d378bac8ae861904e088e44cf889d9bd7eb77f316137c0653c2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "456fbdae6878cfeee02a4e3d2ecf0ccbd77b68986eb76b488d486edebe9c933f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2dca42b41f9cdfd53e4af764ae080b018dcb75eeac82b73e55656cc59e3b2b8d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4c1a3c5b33b73c1a1253d21e92db62a63fe9954d4bb140a7fb89b87cd81a5f3f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c4beb29b28bdeb636f07852075828621dc0da195af4b9eb1114d7c941aae1d15"
   end
 
   depends_on "go" => :build
