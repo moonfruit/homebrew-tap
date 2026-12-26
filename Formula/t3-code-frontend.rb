@@ -10,6 +10,15 @@ class T3CodeFrontend < Formula
     regex(/^v(\d+\.\d+\.\d+)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "ae060122ca034d2e05a7dc734182ff9830749650f3173bda54fa8cf351882aa0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b0eedb094c0fc8f413acc05021407be95191588e711ce84d9cc259eb22b54dc7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a182b83ade067e12fa2992abafa70f3e1ffe4b4566b2bec7507ddfa5da47e99f"
+    sha256 cellar: :any,                 arm64_linux:       "61f76c2246068c4f466120ceb4b2e6ec44fe02425170964c49b81c672a2b8261"
+    sha256 cellar: :any,                 x86_64_linux:      "7941fca828230719ed9db6fe2c61e62c473fbb23e9c7cb57c5d8bb55d1bab804"
+  end
+
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
