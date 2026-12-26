@@ -1,4 +1,4 @@
-class T3codeFrontend < Formula
+class T3CodeFrontend < Formula
   desc "Custom T3 Code frontend with per-reply model IDs and compact account labels"
   homepage "https://github.com/pingdotgg/t3code"
   url "https://github.com/pingdotgg/t3code/archive/refs/tags/v0.1.18.tar.gz"
@@ -8,15 +8,6 @@ class T3codeFrontend < Formula
   livecheck do
     url :stable
     regex(/^v(\d+\.\d+\.\d+)$/i)
-  end
-
-  bottle do
-    root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "4e7bb71f1876d679f87bdcec624cf56bccc63390ca4cac7df03d0c61a7975afc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e615f136ef87c9901b3aaf4ee996a2b8177d5125cd79502d2fd1171d654b89a6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3778907e3e04cab6c2fecfa3958217ca9fa5088b80faf5ae40677cdf6f50969"
-    sha256 cellar: :any,                 arm64_linux:       "a23b043b6f4e372ef2a5a7216c4ca4578633791621e003d3a4d79a3bcfeeaf28"
-    sha256 cellar: :any,                 x86_64_linux:      "4b82b8830d2033db3405b1cc5949b5b1c1a39a499d4ee123be084ca8c4304460"
   end
 
   depends_on "node" => :build
@@ -68,7 +59,7 @@ class T3codeFrontend < Formula
       dest=$2
       swap=${0%/*}/exchange
       [[ -s "$src/index.html" && -d "$src/assets" ]] || exit 1
-      if [[ -L "$dest" || ( -e "$dest" && ! -f "$dest/.t3code-frontend" ) ]]; then
+      if [[ -L "$dest" || ( -e "$dest" && ! -f "$dest/.#{name}" ) ]]; then
         echo "Refusing to replace unmanaged path: $dest" >&2
         exit 1
       fi
@@ -99,7 +90,7 @@ class T3codeFrontend < Formula
       fi
 
       diff -qr "$src" "$work/next"
-      touch "$work/next/.t3code-frontend"
+      touch "$work/next/.#{name}"
       if [[ -d "$dest" ]]; then
         "$swap" "$work/next" "$dest"
       else
@@ -110,22 +101,22 @@ class T3codeFrontend < Formula
   end
 
   post_install_steps do
-    run "post-install", args: ["{{pkgshare}}", "{{var}}/t3code-frontend"], base: :libexec
+    run "post-install", args: ["{{pkgshare}}", "{{var}}/t3-code-frontend"], base: :libexec
   end
 
   def caveats
+    frontend = var/name
     <<~EOS
       In T3 Code #{version}, choose View > Use Custom Frontend and select:
-        #{var}/#{name}
-      Select this folder once, even if you previously used the share folder.
+        #{frontend}
       Keep this frontend in sync with the desktop app.
 
       Before uninstalling, choose View > Restore Bundled Frontend in T3 Code.
       Then run these commands to remove the formula and its generated folder.
 
         brew uninstall #{name} &&
-          test -f "#{var}/#{name}/.t3code-frontend" &&
-          rm -rf "#{var}/#{name}"
+          test -f "#{frontend}/.#{name}" &&
+          rm -rf "#{frontend}"
     EOS
   end
 
@@ -145,6 +136,7 @@ class T3codeFrontend < Formula
     (source/"assets/old.js").write "outdated"
     system libexec/"post-install", source, target
     assert_equal "first", (target/"index.html").read
+    assert_path_exists target/".#{name}"
     refute_predicate target, :symlink?
 
     upgraded = testpath/"upgrade"

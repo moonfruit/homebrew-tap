@@ -132,12 +132,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：[moonfruit/quota-mux](https://github.com/moonfruit/quota-mux)
 - **简介**：为 T3 Code 聚合多家订阅额度的 HTTP 服务
 
-#### 💬 t3code-frontend
+#### 💬 t3-code-frontend
 
 - **主页**：[T3 Code](https://github.com/pingdotgg/t3code)
 - **仓库**：[pingdotgg/t3code](https://github.com/pingdotgg/t3code)
 - **简介**：T3 Code 自定义前端，标注与请求不同的实际模型，仅在多账号时显示用量账号名
-- **设置**：在 T3 Code 中打开「视图 → 使用自定义前端…」，选择 `echo "$(brew --prefix)/var/t3code-frontend"` 输出的目录。升级后路径不变，卸载后目录仍会保留。
+- **设置**：在 T3 Code 中打开「视图 → 使用自定义前端…」，选择 `echo "$(brew --prefix)/var/t3-code-frontend"` 输出的目录。升级后路径不变，卸载后目录仍会保留。
 
 ### 编程工具
 
