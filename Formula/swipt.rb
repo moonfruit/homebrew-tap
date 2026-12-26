@@ -1,9 +1,9 @@
 class Swipt < Formula
   desc "CLI and MCP server for mobile device automation"
   homepage "https://swipt.io/"
-  url "https://registry.npmjs.org/@swipt/cli/0.1.0-nightly.143", using: :nounzip
-  version "0.1.0-nightly.143"
-  sha256 "6a87666a8a78d760ced056c90e131c5df3344179612c53b7b5abe8b2a11fec5f"
+  url "https://registry.npmjs.org/@swipt/cli/0.1.0-nightly.144", using: :nounzip
+  version "0.1.0-nightly.144"
+  sha256 "3213d38569d40b945bd1dfeeb3068e2e813a5e2ce0dd626bf673c1f5634c3b1d"
   license "GPL-3.0-or-later"
 
   livecheck do
