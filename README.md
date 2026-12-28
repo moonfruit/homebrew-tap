@@ -62,6 +62,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
 - **Description**: Persistent memory compression system for Claude Code (run `claude-mem install` to register the plugin)
 
+#### 🔍 lmfpd
+
+- **Homepage**: [Dubias](https://lm.ikale.io/)
+- **Repository**: [Ikaleio/dubias](https://github.com/Ikaleio/dubias)
+- **Description**: Detect language model fingerprints and collect reference samples with `fpd`.
+
 #### 🛠️ gitee
 
 - **Homepage**: [Gitee CLI](https://gitee.com/oschina/gitee-cli)

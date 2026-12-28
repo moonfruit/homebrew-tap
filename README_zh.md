@@ -60,6 +60,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：[thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
 - **简介**：Claude Code 的持久化记忆压缩系统（需执行 `claude-mem install` 注册插件）
 
+#### 🔍 lmfpd
+
+- **主页**：[Dubias](https://lm.ikale.io/)
+- **仓库**：[Ikaleio/dubias](https://github.com/Ikaleio/dubias)
+- **简介**：使用 `fpd` 检测语言模型指纹并采集参考样本。
+
 #### 🛠️ gitee
 
 - **主页**：[Gitee CLI](https://gitee.com/oschina/gitee-cli)
