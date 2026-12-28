@@ -5,6 +5,12 @@ class Lmfpd < Formula
   sha256 "8cbb5dd085109f12859bdd77efda7fa76123ac0461405829d4b14e6cad257cc4"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "17523dadcfa5715d622c0c02bc95ffd96252cd120a9f146dae285e1559330483"
+    sha256 cellar: :any_skip_relocation, all: "8f3b8e8c65c804a16b13ed05c7ef699c82e750e3fdd33846f086a492ccb9348a"
+  end
+
   depends_on "node"
 
   allow_network_access! :build
