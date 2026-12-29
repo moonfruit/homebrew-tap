@@ -6,7 +6,11 @@ class MacosTotpCli < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 2
+    manifest_sha256 "d496767c2647c82af51fa51643a4fb2b5246bf7627ffb695d753b770ea185e2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "14417374956d935f3488da8f9eeabf31f2f27c3a61f980890ff68cc7741b3fd2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "985e089a464dce7b0d018eb0157b96a7d0b3267c61813b77c3ea3d43cb5b0728"
   end
 
   depends_on "go" => :build
