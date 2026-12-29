@@ -7,7 +7,10 @@ class Tunblkctl < Formula
   head "https://github.com/azhuchkov/tunblkctl.git", branch: "main"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 3
+    manifest_sha256 "fb334c2f47aeae09009b48a6588fcf236f4e2deb23b472452f652a113b7310a8"
+    sha256 cellar: :any_skip_relocation, all: "4feef71be5f9f06da05a773569a4eafb1e650c5a899394ce2c383c2b8461e775"
   end
 
   def install
