@@ -7,7 +7,13 @@ class MarksmanBundled < Formula
   head "https://github.com/artempyanykh/marksman.git", branch: "main"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 1
+    manifest_sha256 "e86c3a3fde5c3fad8b0a9f2e73616bc8cc23a6dee0c921ef18d0391ad91d4afc"
+    sha256 cellar: :any, arm64_golden_gate: "a3456b3f442eb336f3c18d30a6628b2814291089ea54f01871fe1e61deabcae0"
+    sha256 cellar: :any, arm64_tahoe:       "4a26339a88ebffa054d40f2e70cfcf8aeab6f882d42bc44c3e907c39da104599"
+    sha256 cellar: :any, arm64_linux:       "970f1c7cd165c74713e33998e37c520f3f8f77d347761955dfa4955e96cb1b09"
+    sha256 cellar: :any, x86_64_linux:      "daefd53eefd0153607238b66877fb47a60a9eedfb9c8a39325d9accf9d38bd90"
   end
 
   depends_on "dotnet@10" => :build
