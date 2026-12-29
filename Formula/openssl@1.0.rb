@@ -11,7 +11,13 @@ class OpensslAT10 < Formula
   end
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 2
+    manifest_sha256 "f0ad50f2f4af96fea5c782c9f46c9b815ea8299ee3dd5bb7c7669c37c2ccddfb"
+    sha256 arm64_golden_gate: "3c05cfaa2aad7ad7ab358caa242c77ffcd036e2eefe8655cea30c6646617ff95"
+    sha256 arm64_tahoe:       "159e09278cfcd1533a37ff183a551957fc72957e80796b525c105268ec517949"
+    sha256 arm64_linux:       "c72a606811338ee83070c2fe55d0130de2b5c34bb17bbeb6fa16012dcb928dd4"
+    sha256 x86_64_linux:      "07c5479f5d8969050b78c8ff6418159e8eae9eb0180ca06dd44144b1f8b1ca99"
   end
 
   keg_only :versioned_formula
