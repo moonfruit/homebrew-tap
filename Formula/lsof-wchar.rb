@@ -7,13 +7,7 @@ class LsofWchar < Formula
   revision 1
 
   bottle do
-    root_url "https://ghcr.io/v2/moonfruit/bottle"
-    rebuild 2
-    manifest_sha256 "f3b3caecdd999e69b2e3e9e5309e5c42ab5388a852c7f8cd595c7244bf912460"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5d8e96acc41310f17fafc0205677f818e2bebc20da8b078c94ba0fee53e4741"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e62caa98e94d1d0ca54dda4888435afe561753d43e947220a159eca288d2f41"
-    sha256 cellar: :any,                 arm64_linux:       "4ebb71d8bb4681976c942c0f0c9cede08f48b4da372db05cd3efac9a2a727f57"
-    sha256 cellar: :any,                 x86_64_linux:      "5fa2c44c03bf4a66e59f3336da6dbbfcfb3eebd421203cf80ed45e2dac315ce5"
+    rebuild 3
   end
 
   on_linux do
