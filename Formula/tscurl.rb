@@ -13,11 +13,7 @@ class Tscurl < Formula
   end
 
   bottle do
-    root_url "https://ghcr.io/v2/moonfruit/bottle"
-    sha256 cellar: :any, arm64_golden_gate: "97c8c1ab31c4a46e1325d4209f2a8542e1b4feb928b31b3eb2eb473f1fe53389"
-    sha256 cellar: :any, arm64_tahoe:       "2cb72b89ef1b978e74be368778024534e7b2b6a5886c630910f3c09ca63c9a01"
-    sha256 cellar: :any, arm64_linux:       "6de7ee332cf1c4f4cc4baa3cdb08bc66e909f08a51055710199b13e0ca68f72a"
-    sha256 cellar: :any, x86_64_linux:      "0c08cb58ec5e3357021594515c5ed3e9a28a4b3c0052fb588e79ec868c6c2b1f"
+    rebuild 1
   end
 
   keg_only "conflicts with curl"
