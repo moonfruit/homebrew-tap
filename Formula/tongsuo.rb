@@ -11,7 +11,13 @@ class Tongsuo < Formula
   end
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 1
+    manifest_sha256 "837af034967228dead593f6d19a579ebdfd11eb297ce96803fc4c567e31610b1"
+    sha256 arm64_golden_gate: "84c9811a28e8eaccf3f2c8b15a209f6693252eaef1c563f1eec8e0113beae75d"
+    sha256 arm64_tahoe:       "a85f557bf1f2f1cc3e993df02de76aeace7b656b31797929f8a467bfcccc7b5e"
+    sha256 arm64_linux:       "e5a4ec3ea174b2c100c944df1c817bb6c286af9483ab3c8682a8f79d0917d099"
+    sha256 x86_64_linux:      "801e4b5eda574fb041ce705f3391ceac4178f16d93aaa13857962217a4876f0e"
   end
 
   keg_only "conflicts with openssl"
