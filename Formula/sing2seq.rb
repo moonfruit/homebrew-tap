@@ -6,7 +6,13 @@ class Sing2seq < Formula
   license "MIT"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 1
+    manifest_sha256 "ebfd4f887198f3b037d9685e781315b1226f7431a34a2533ab01467083cf971e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47b82e502c59f7954727ae8f110a83cde14505051022b0dc5d0c2e859f118b94"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47b82e502c59f7954727ae8f110a83cde14505051022b0dc5d0c2e859f118b94"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a3c1ba643c488c9cb863ffda4e15161a60571b5b83090f2e6d42fe9d3d7f7b84"
+    sha256 cellar: :any,                 x86_64_linux:      "2c9e836f59fc02c126a2f69a82c6f9932d7076b0990ba465decade6d48f21571"
   end
 
   depends_on "go" => :build
