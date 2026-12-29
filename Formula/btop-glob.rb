@@ -7,7 +7,13 @@ class BtopGlob < Formula
   head "https://github.com/aristocratos/btop.git", branch: "main"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 2
+    manifest_sha256 "8bb7915959300865ba5742c3a24656fe7d4ead237e97e73296c7187059656f84"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "303a4f6ecb24be42f4487ff9e667328480b0669a402bc18055fd77df3bece103"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "893abe3b91a72a66782661d3f976d93ce798b47d6d940e29f80415210dab1eb4"
+    sha256 cellar: :any,                 arm64_linux:       "331389b1da83c98301ca993ab52ef0d39a0787d1656eab272a6ef32ed54d1011"
+    sha256 cellar: :any,                 x86_64_linux:      "c74a7b3ca85842a523b34530fef7aac969f2982cd38a85e1c7fc3fe50d423c97"
   end
 
   depends_on "lowdown" => :build
