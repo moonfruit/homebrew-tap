@@ -6,7 +6,13 @@ class LzcCli < Formula
   license "ISC"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 3
+    manifest_sha256 "6efa0feeae34aea5e921a3af8edbdc30e764f3416aafcf766894be8e17c48598"
+    sha256 cellar: :any, arm64_golden_gate: "5032b97a26ea5588752135a9f4249dc4594a649d7f3ab493ba4d4965cf0d6268"
+    sha256 cellar: :any, arm64_tahoe:       "5032b97a26ea5588752135a9f4249dc4594a649d7f3ab493ba4d4965cf0d6268"
+    sha256 cellar: :any, arm64_linux:       "fd15ad84d5335a6e0884e5721cee14f28885f10dcf3d46a193d118ac1afe93e6"
+    sha256 cellar: :any, x86_64_linux:      "6b7bbc62a7eedbc55b8c0039f7ce3a604bccb81dce9c21c86954373ed8160be5"
   end
 
   depends_on "node"
