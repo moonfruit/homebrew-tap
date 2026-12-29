@@ -7,7 +7,13 @@ class Impl < Formula
   head "https://github.com/josharian/impl.git", branch: "main"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 3
+    manifest_sha256 "29780d9472dac54c42d4776b6fa3daaf1540cd033fcc6d0c645466451de4760c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3c31112445d28eb88b2a480ce0cbc6cab3205ae0fdbb65b83ebacc1955d3558"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3c31112445d28eb88b2a480ce0cbc6cab3205ae0fdbb65b83ebacc1955d3558"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e74051a50759d4a58d548a407879ea238fca68be3770db883a4cd68b4fe4af46"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b9ec3707e1be2ab44b765a6fb0362295cf1eeecbbc399761c3c6f81ba4d83fb4"
   end
 
   depends_on "go"
