@@ -6,7 +6,13 @@ class Gotools < Formula
   license "MIT"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 2
+    manifest_sha256 "25b5c08599610a0e4d883ddc95c3e07d0ab340304c31c904cbfa6e624e0c5d41"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72a249b86e619be0d59dfe066c87892db3d50e9a57d88967fb8ff1b180ecfc0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72a249b86e619be0d59dfe066c87892db3d50e9a57d88967fb8ff1b180ecfc0b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d6789bdf1ff2f698101bb576eb21960380f07659719de309845148f65d53a6d6"
+    sha256 cellar: :any,                 x86_64_linux:      "db8e14a50056d0de3d03dda598370810e4ad0a5a415f658b98281d473619118d"
   end
 
   depends_on "go" => :build
