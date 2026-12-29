@@ -2,6 +2,8 @@ name: brew pr-pull
 
 on:
   pull_request_target:
+    branches:
+      - main
     types:
       - labeled
 
@@ -13,7 +15,7 @@ defaults:
 
 jobs:
   pr-pull:
-    if: contains(github.event.pull_request.labels.*.name, 'pr-pull')
+    if: github.event.label.name == 'pr-pull' && github.event.pull_request.state == 'open'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -42,7 +44,11 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PULL_REQUEST: ${{ github.event.pull_request.number }}
         run: |
-          files="$(gh pr view "$PULL_REQUEST" --json files)"
+          files="$(gh pr view "$PULL_REQUEST" --json files,headRefOid)"
+          if [[ "$(jq -r '.headRefOid' <<<"$files")" != "$HEAD_SHA" ]]; then
+            echo "::error::The head of #${PULL_REQUEST} changed after it was labeled."
+            exit 1
+          fi
           formulae=false
           casks=false
           while read -r file; do
@@ -131,14 +137,35 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PULL_REQUEST: ${{ github.event.pull_request.number }}
         run: |
-          brew pr-pull --debug --retain-bottle-dir --tap="$GITHUB_REPOSITORY" \
+          brew pr-pull --debug --no-upload --retain-bottle-dir --tap="$GITHUB_REPOSITORY" \
             --head-sha="$HEAD_SHA" "$PULL_REQUEST"
 
+      - name: Require bottles for formulae that need them
+        if: steps.classify.outputs.kind == 'formula' && !steps.pull_bottles.outputs.bottle_path
+        run: |
+          echo "::error::Expected bottles for this PR, but brew pr-pull returned no bottle directory."
+          exit 1
+
       - name: Generate build provenance
-        if: steps.classify.outputs.kind == 'formula'
+        id: attest
+        if: steps.pull_bottles.outputs.bottle_path
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: "${{ steps.pull_bottles.outputs.bottle_path }}/*.tar.gz"
+
+      - name: Upload bottles
+        if: steps.pull_bottles.outputs.bottle_path
+        working-directory: ${{ steps.pull_bottles.outputs.bottle_path }}
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
+          HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
+          HOMEBREW_GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GITHUB_PACKAGES_USER: ${{ github.repository_owner }}
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          test -s "$ATTESTATION_BUNDLE"
+          brew pr-upload --debug --attestation-bundle="$ATTESTATION_BUNDLE"
 
       # GitHub marks the pull request as merged once its head is reachable from main,
       # so rebase onto concurrent pr-pull pushes before updating the branch.
@@ -147,11 +174,13 @@ jobs:
         env:
           BRANCH: ${{ github.event.pull_request.head.ref }}
           FORK: ${{ github.event.pull_request.head.repo.fork }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           for try in {0..9}; do
             git pull --rebase origin main
             if [[ "$FORK" == false ]]; then
-              git push --force origin "HEAD:refs/heads/${BRANCH}"
+              git push --force-with-lease="refs/heads/${BRANCH}:${HEAD_SHA}" origin "HEAD:refs/heads/${BRANCH}"
+              HEAD_SHA="$(git rev-parse HEAD)"
             fi
             git push origin HEAD:main && exit 0
             sleep "$((2 ** try))"
@@ -175,5 +204,6 @@ jobs:
           done
           if [[ "$state" != MERGED ]]; then
             echo "::warning::#${PULL_REQUEST} is \`${state}\`, not \`MERGED\`."
+            exit 0
           fi
           git push --delete origin "$BRANCH"

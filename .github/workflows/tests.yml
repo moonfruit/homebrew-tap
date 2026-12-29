@@ -15,7 +15,87 @@ defaults:
     shell: bash -xeuo pipefail {0}
 
 jobs:
+  tap:
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: ghcr.io/homebrew/brew:main # zizmor: ignore[unpinned-images]
+    permissions:
+      contents: read
+    outputs:
+      testing_formulae: ${{ steps.packages.outputs.testing_formulae }}
+      added_formulae: ${{ steps.packages.outputs.added_formulae }}
+      deleted_formulae: ${{ steps.packages.outputs.deleted_formulae }}
+      no_bottle: ${{ steps.bottles.outputs.no_bottle }}
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache Homebrew Bundler RubyGems
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.set-up-homebrew.outputs.gems-path }}
+          key: tap-${{ runner.os }}-${{ runner.arch }}-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
+          restore-keys: tap-${{ runner.os }}-${{ runner.arch }}-rubygems-
+
+      - run: brew test-bot --only-tap-syntax
+
+      # The default tap audit on Linux skips macOS-only casks.
+      - name: Audit casks for all platforms
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        env:
+          TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
+        run: |
+          shopt -s globstar nullglob
+          casks=()
+          for file in Casks/**/*.rb; do
+            name="${file##*/}"
+            casks+=("$TAP_NAME/${name%.rb}")
+          done
+          if (( ${#casks[@]} )); then
+            brew audit --cask --skip-style --except=installed --os=all --arch=all "${casks[@]}"
+          fi
+
+      - name: Detect changed packages
+        id: packages
+        if: github.event_name == 'pull_request'
+        run: brew test-bot --only-packages-detect
+
+      - name: Check changed casks
+        if: steps.packages.outputs.testing_casks != ''
+        env:
+          TESTING_CASKS: ${{ steps.packages.outputs.testing_casks }}
+          ADDED_CASKS: ${{ steps.packages.outputs.added_casks }}
+        run: |
+          brew test-bot --only-casks --skip-install \
+            --testing-casks="$TESTING_CASKS" \
+            --added-casks="$ADDED_CASKS"
+
+          # test-bot skips unsupported casks and only fetches the runner's own build.
+          # Reuse its downloads and verify the other platforms' checksums as well.
+          IFS=, read -r -a casks <<<"$TESTING_CASKS"
+          brew fetch --cask --retry --all-platforms "${casks[@]}"
+
+      - name: Detect formulae without bottles
+        id: bottles
+        if: steps.packages.outputs.testing_formulae != ''
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        env:
+          TESTING_FORMULAE: ${{ steps.packages.outputs.testing_formulae }}
+        run: |
+          jq -er --arg formulae "$TESTING_FORMULAE" '
+            . as $no_bottle
+            | $formulae | split(",")
+            | map(split("/")[-1] | IN($no_bottle[])) | unique
+            | if length != 1 then error("Do not mix formulae with and without bottles in one pull request.")
+              else "no_bottle=\(first)" end
+          ' no_bottle_formulae.json >>"$GITHUB_OUTPUT"
+
   test-bot:
+    needs: tap
+    if: needs.tap.outputs.testing_formulae != '' || needs.tap.outputs.deleted_formulae != ''
     strategy:
       matrix:
         os: [macos-26, xcode-27]
@@ -30,6 +110,10 @@ jobs:
               options: --privileged
     runs-on: ${{ matrix.os }}
     container: ${{ fromJSON(toJSON(matrix.container)) }} # zizmor: ignore[unpinned-images]
+    env:
+      TESTING_FORMULAE: ${{ needs.tap.outputs.testing_formulae }}
+      ADDED_FORMULAE: ${{ needs.tap.outputs.added_formulae }}
+      DELETED_FORMULAE: ${{ needs.tap.outputs.deleted_formulae }}
     permissions:
       actions: read
       checks: read
@@ -53,8 +137,6 @@ jobs:
       - run: brew test-bot --only-cleanup-before
 
       - run: brew test-bot --only-setup
-
-      - run: brew test-bot --only-tap-syntax
 
       # sing-tun registers a notifyd watcher for DNS configuration changes when
       # `sing-box run` starts and aborts with `status 9` when the macOS sandbox
@@ -80,62 +162,30 @@ jobs:
       # `brew test-bot` checks the linkage of a poured bottle, which does not
       # match how prebuilt formulae without bottles are installed, and ignores
       # failures of formulae without bottles for the current version.
-      # Mirrors the changed-formulae detection in `test_bot/formulae_detect.rb`.
-      - name: Detect changed formulae without bottles
-        id: no-bottle
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          cd "$(brew --repository)/Library/Taps/${GITHUB_REPOSITORY}"
-          git fetch origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
-          base="$(git merge-base "origin/${BASE_REF}" HEAD)"
-          formulae=""
-          new=""
-          bottled=false
-          while read -r status file; do
-            name="$(basename "$file" .rb)"
-            if jq -e --arg name "$name" 'any(.[]; . == $name)' no_bottle_formulae.json &>/dev/null; then
-              formulae="${formulae} ${name}"
-              [[ "$status" == A ]] && new="${new} ${name}"
-            else
-              bottled=true
-            fi
-          done < <(git diff-tree -r --name-status --diff-filter=AM "$base" HEAD -- 'Formula/*.rb')
-
-          if [[ "$bottled" == true && -n "$formulae" ]]; then
-            echo "::error::Do not mix formulae with and without bottles in one pull request."
-            exit 1
-          fi
-          echo "formulae=${formulae# }" >>"$GITHUB_OUTPUT"
-          echo "new=${new# }" >>"$GITHUB_OUTPUT"
-
       - name: Test formulae without bottles
-        if: steps.no-bottle.outputs.formulae != ''
-        env:
-          FORMULAE: ${{ steps.no-bottle.outputs.formulae }}
-          NEW: ${{ steps.no-bottle.outputs.new }}
+        if: needs.tap.outputs.no_bottle == 'true'
         run: |
-          for formula in $FORMULAE; do
-            # Mirrors `audit_args` in `test_bot/formulae.rb`: tap syntax already ran `brew style`,
+          IFS=, read -r -a formulae <<<"$TESTING_FORMULAE"
+          for formula in "${formulae[@]}"; do
+            # Mirrors `audit_command` in `test_bot/test.rb`: tap syntax already ran `brew style`,
             # but `--new` also runs the `FormulaAuditStrict` cops that it excludes.
-            if [[ " ${NEW} " == *" ${formula} "* ]]; then
-              brew audit --formula --online --new "${GITHUB_REPOSITORY}/${formula}"
+            if [[ ",${ADDED_FORMULAE}," == *",${formula},"* ]]; then
+              brew audit --formula --online --new "$formula"
             else
-              brew audit --formula --online --git --skip-style "${GITHUB_REPOSITORY}/${formula}"
+              brew audit --formula --online --git --skip-style "$formula"
             fi
-            incompatible="$(brew ruby -e 'puts Formulary.factory(ARGV.fetch(0)).incompatible?' "${GITHUB_REPOSITORY}/${formula}")"
+            incompatible="$(brew ruby -e 'puts Formulary.factory(ARGV.fetch(0)).incompatible?' "$formula")"
             if [[ "$incompatible" == true ]]; then
               echo "Skipping install and test of ${formula} on this unsupported platform."
               continue
             fi
-            brew install --include-test "${GITHUB_REPOSITORY}/${formula}"
-            brew test --verbose "${GITHUB_REPOSITORY}/${formula}"
+            brew install --include-test "$formula"
+            brew test --verbose "$formula"
           done
 
       - name: Base64-encode GITHUB_TOKEN for HOMEBREW_DOCKER_REGISTRY_TOKEN
         id: base64-encode
-        if: github.event_name == 'pull_request'
+        if: needs.tap.outputs.no_bottle == 'false'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -143,13 +193,18 @@ jobs:
           echo "::add-mask::${base64_token}"
           echo "token=${base64_token}" >> "${GITHUB_OUTPUT}"
 
-      - run: brew test-bot --only-formulae --only-json-tab --root-url=https://ghcr.io/v2/moonfruit/bottle
-        if: github.event_name == 'pull_request' && steps.no-bottle.outputs.formulae == ''
+      - name: Test formulae with brew test-bot
+        if: needs.tap.outputs.no_bottle != 'true'
         env:
           HOMEBREW_DOCKER_REGISTRY_TOKEN: ${{ steps.base64-encode.outputs.token }}
+        run: |
+          brew test-bot --only-formulae --only-json-tab --root-url=https://ghcr.io/v2/moonfruit/bottle \
+            --testing-formulae="$TESTING_FORMULAE" \
+            --added-formulae="$ADDED_FORMULAE" \
+            --deleted-formulae="$DELETED_FORMULAE"
 
       - name: Upload bottles as artifact
-        if: always() && github.event_name == 'pull_request' && steps.no-bottle.outputs.formulae == ''
+        if: always() && needs.tap.outputs.no_bottle == 'false'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bottles_${{ matrix.os }}
