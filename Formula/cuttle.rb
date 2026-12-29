@@ -5,6 +5,15 @@ class Cuttle < Formula
   sha256 "41bc7e8e93a1b831452ecc2dcca9e409d6079a19fdecb62b19061934ecb6b6ac"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
+    manifest_sha256 "57126a49443437317ac18e08736e015f00ffde1c2e74f5a0b80b387bf8abe2b9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71dce1b5c8f4e18bd16651ae9e390a6bacfcdcabd41e6efcf78dfde97c5ecd6a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71dce1b5c8f4e18bd16651ae9e390a6bacfcdcabd41e6efcf78dfde97c5ecd6a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6140b18cef74b7bd4875e8823c52808fe351b60682d2590ee9dbbd55f95dbf44"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1497471e187cc033247453d464a749c6deef1b843fa1ef9408557df3239191cb"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
 
