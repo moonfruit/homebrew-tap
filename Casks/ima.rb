@@ -1,6 +1,6 @@
 cask "ima" do
-  version "2.7.0,5512"
-  sha256 "cbc2ce79177b664c7a5a10d2860722036ff2a602637e307770254194168beae5"
+  version "2.7.1,5550"
+  sha256 "ea40cbb355e6946e9c175ba3a46538a289b3359fe4c05ffd406cdc184d087bbe"
 
   channel = "1018"
   url "https://app-dl.ima.qq.com/mac_channel/ima.copilot_universal_#{channel}_#{version.csv.first}_#{version.csv.second}.dmg"
