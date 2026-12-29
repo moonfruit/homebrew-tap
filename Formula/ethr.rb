@@ -6,7 +6,13 @@ class Ethr < Formula
   license "MIT"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 3
+    manifest_sha256 "5323994c7fe3198d9e956568434c5a6828777add2354169b5f793b127961d705"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1a09949b7f9a49987f0b6bdbf53e514ed917299ac4799ada980328dda509d93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1a09949b7f9a49987f0b6bdbf53e514ed917299ac4799ada980328dda509d93"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3a7a7af91824911d93b4a3babbe04a519320ab2118b6d49acedd56e84b8005e9"
+    sha256 cellar: :any,                 x86_64_linux:      "7e826bd0ddcb6cfd7efe9b84209c85a13a51f559f9c078e6b1e5cbc42f0063cb"
   end
 
   depends_on "go" => :build
