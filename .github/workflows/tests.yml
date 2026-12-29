@@ -121,6 +121,23 @@ jobs:
       packages: read
       pull-requests: read
     steps:
+      # A rerun keeps the original event payload. Read the current labels so a
+      # maintainer can confirm a checksum change and rerun only failed jobs.
+      - name: Check for checksum confirmation
+        id: checksum
+        if: >-
+          github.event_name == 'pull_request' && env.TESTING_FORMULAE != '' &&
+          (github.run_attempt > 1 || contains(github.event.pull_request.labels.*.name, 'checksum-ok'))
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          retries: 3
+          script: |
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo, pull_number: context.issue.number
+            })
+            return pr.head.sha === context.payload.pull_request.head.sha &&
+              pr.labels.some(label => label.name === 'checksum-ok')
+
       - name: Set up Homebrew
         id: set-up-homebrew
         uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
@@ -164,7 +181,13 @@ jobs:
       # failures of formulae without bottles for the current version.
       - name: Test formulae without bottles
         if: needs.tap.outputs.no_bottle == 'true'
+        env:
+          CHECKSUM_OK: ${{ steps.checksum.outputs.result }}
         run: |
+          audit_args=(--git --skip-style)
+          if [[ "$CHECKSUM_OK" == true ]]; then
+            audit_args+=(--except=unconfirmed_checksum_change)
+          fi
           IFS=, read -r -a formulae <<<"$TESTING_FORMULAE"
           for formula in "${formulae[@]}"; do
             # Mirrors `audit_command` in `test_bot/test.rb`: tap syntax already ran `brew style`,
@@ -172,7 +195,7 @@ jobs:
             if [[ ",${ADDED_FORMULAE}," == *",${formula},"* ]]; then
               brew audit --formula --online --new "$formula"
             else
-              brew audit --formula --online --git --skip-style "$formula"
+              brew audit --formula --online "${audit_args[@]}" "$formula"
             fi
             incompatible="$(brew ruby -e 'puts Formulary.factory(ARGV.fetch(0)).incompatible?' "$formula")"
             if [[ "$incompatible" == true ]]; then
@@ -196,9 +219,14 @@ jobs:
       - name: Test formulae with brew test-bot
         if: needs.tap.outputs.no_bottle != 'true'
         env:
+          CHECKSUM_OK: ${{ steps.checksum.outputs.result }}
           HOMEBREW_DOCKER_REGISTRY_TOKEN: ${{ steps.base64-encode.outputs.token }}
         run: |
-          brew test-bot --only-formulae --only-json-tab --root-url=https://ghcr.io/v2/moonfruit/bottle \
+          args=(--only-formulae --only-json-tab)
+          if [[ "$CHECKSUM_OK" == true ]]; then
+            args+=(--skip-checksum-only-audit)
+          fi
+          brew test-bot "${args[@]}" --root-url=https://ghcr.io/v2/moonfruit/bottle \
             --testing-formulae="$TESTING_FORMULAE" \
             --added-formulae="$ADDED_FORMULAE" \
             --deleted-formulae="$DELETED_FORMULAE"
