@@ -6,8 +6,7 @@ class ZaiMcpServer < Formula
   license "Apache-2.0"
 
   bottle do
-    root_url "https://ghcr.io/v2/moonfruit/bottle"
-    sha256 cellar: :any_skip_relocation, all: "055b684115cfd4dfc188ff7715c05bc0ba8d53106950a1bd69f3aeab7bc04e92"
+    rebuild 1
   end
 
   depends_on "node"
