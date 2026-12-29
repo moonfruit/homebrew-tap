@@ -6,7 +6,11 @@ class Macism < Formula
   license "MIT"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 1
+    manifest_sha256 "af1470b6c978fe3aac215b2a8fba5755a884885b6c7ab39c91e25485be34a778"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "118de26dbefa0034b3107a93cd2b8e7fc54358416dac9fb8969c7f2a59264353"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6a409e3c98f5ea3e74e19d2b8f77b916b12a75a3d39ad3db8ae311adad79acf9"
   end
 
   depends_on :macos
