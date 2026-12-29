@@ -6,7 +6,11 @@ class Hghub < Formula
   license "PolyForm-Noncommercial-1.0.0"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 2
+    manifest_sha256 "0baede4679c25823bcc881028a97ae877c837893f33b764d87430c512dcdad01"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c70888230c871aa98aefe26513e3be18de53f4ca7a9622032ad11d42a6b5388f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9c25bd4cdfd57cfaa99839e9b3f68b89c4e35fd73d38f5bd88db2c225198ee0"
   end
 
   depends_on "node" => :build
