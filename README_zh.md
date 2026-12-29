@@ -66,6 +66,12 @@ brew untap moonfruit/tap        # 完全移除 tap
 - **仓库**：[Ikaleio/dubias](https://github.com/Ikaleio/dubias)
 - **简介**：使用 `fpd` 检测语言模型指纹并采集参考样本。
 
+#### 🦑 cuttle
+
+- **主页**：[Cuttle](https://github.com/ginuerzh/cuttle)
+- **仓库**：[ginuerzh/cuttle](https://github.com/ginuerzh/cuttle)
+- **简介**：自托管的大模型网关，可在内置 Web 控制台中配置多家模型服务商的请求路由并监控用量。
+
 #### 🛠️ gitee
 
 - **主页**：[Gitee CLI](https://gitee.com/oschina/gitee-cli)

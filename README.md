@@ -68,6 +68,12 @@ brew untap moonfruit/tap        # remove the tap entirely
 - **Repository**: [Ikaleio/dubias](https://github.com/Ikaleio/dubias)
 - **Description**: Detect language model fingerprints and collect reference samples with `fpd`.
 
+#### 🦑 cuttle
+
+- **Homepage**: [Cuttle](https://github.com/ginuerzh/cuttle)
+- **Repository**: [ginuerzh/cuttle](https://github.com/ginuerzh/cuttle)
+- **Description**: Self-hosted LLM gateway with an embedded web console for routing requests across providers and monitoring usage.
+
 #### 🛠️ gitee
 
 - **Homepage**: [Gitee CLI](https://gitee.com/oschina/gitee-cli)
