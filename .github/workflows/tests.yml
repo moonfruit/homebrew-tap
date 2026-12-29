@@ -121,6 +121,13 @@ jobs:
       packages: read
       pull-requests: read
     steps:
+      # Run first so the Linux container user can write to GITHUB_OUTPUT.
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       # A rerun keeps the original event payload. Read the current labels so a
       # maintainer can confirm a checksum change and rerun only failed jobs.
       - name: Check for checksum confirmation
@@ -137,12 +144,6 @@ jobs:
             })
             return pr.head.sha === context.payload.pull_request.head.sha &&
               pr.labels.some(label => label.name === 'checksum-ok')
-
-      - name: Set up Homebrew
-        id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Cache Homebrew Bundler RubyGems
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
