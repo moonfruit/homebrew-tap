@@ -6,7 +6,13 @@ class ZenityGo < Formula
   license "MIT"
 
   bottle do
+    root_url "https://ghcr.io/v2/moonfruit/bottle"
     rebuild 2
+    manifest_sha256 "1b84576cc9beff8dbdfd29bb049a0ebb18eb90bbdcfb172a871cb357a795cca8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e11b841334d89bb1e4cf68dacaad005d4d2a7028f0c19ef80e3c360f9a03b6b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e11b841334d89bb1e4cf68dacaad005d4d2a7028f0c19ef80e3c360f9a03b6b3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b733d10c5756aaedee02b20f9cecefb518ad3a6dbab0fb98e2a599fd8223fb1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7493720c0233d1419da9ac1022dcc02783c2bed30df3e2f6f827ed356ac4720a"
   end
 
   depends_on "go" => :build
