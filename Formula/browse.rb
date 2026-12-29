@@ -1,8 +1,8 @@
 class Browse < Formula
   desc "Connect MCP clients to your browser"
   homepage "https://github.com/anomalyco/browse"
-  url "https://github.com/anomalyco/browse/archive/refs/tags/v0.5.2.tar.gz"
-  sha256 "af07fc5734d4dcbecbb3cd2236af97d84fff000242a29dbb59a6fe234859913d"
+  url "https://github.com/anomalyco/browse/archive/refs/tags/v0.5.3.tar.gz"
+  sha256 "16edd6d481b352e9cac4467bb668a75700d86417420a7cbe45a3c2a8345bc639"
   license "MIT"
 
   bottle do
@@ -86,8 +86,8 @@ __END__
 +            Install::Homebrew(entry) => Some(PathBuf::from(entry)),
              Install::Binary(binary) => Some(binary.clone()),
              Install::Global(global) => global.binary(),
-             _ => None,
-@@ -161,6 +167,7 @@
+             Install::Pacman(pacman) => Some(pacman.binary.clone()),
+@@ -168,6 +174,7 @@
      pub fn update_command(&self, version: &str, exe: &Path) -> String {
          let tag = dist_tag(version);
          match self {
@@ -95,7 +95,7 @@ __END__
              Install::Binary(_) => "browse update".into(),
              Install::Global(global) => global.manager.words(tag),
              Install::Runner(runner) => format!("{} install", runner.run(tag)),
-@@ -645,6 +652,9 @@
+@@ -673,6 +680,9 @@
  
  /// This process's install.
  pub fn install() -> Install {
@@ -107,17 +107,18 @@ __END__
  }
 --- a/rust/crates/browse/src/install.rs
 +++ b/rust/crates/browse/src/install.rs
-@@ -270,5 +270,9 @@
- fn place_install(install: Install, exe: PathBuf, copy: &Path, flags: &Flags) -> anyhow::Result<PathBuf> {
+@@ -458,6 +458,10 @@
+ 
+ fn place_install(install: Install, exe: PathBuf, copy: &Path, flags: &Flags) -> anyhow::Result<(PathBuf, Option<Superseded>)> {
      match install {
 +        Install::Homebrew(entry) => {
 +            println!("✓ Using Homebrew’s browse ({entry}).");
-+            Ok(entry.into())
++            Ok((entry.into(), None))
 +        }
          Install::Binary(binary) => {
              self_updating(&binary, flags);
-             Ok(binary)
-@@ -555,7 +559,7 @@
+             Ok((binary, None))
+@@ -755,7 +759,7 @@
      }
      let install = method::install();
      let binary = bin_root().join(method::EXECUTABLE);
@@ -126,7 +127,7 @@ __END__
          let removed = if cfg!(windows) {
              std::fs::rename(&binary, std::env::temp_dir().join(format!("browse-{}.exe", session::random_u64() as u32)))
          } else {
-@@ -569,7 +573,7 @@
+@@ -769,7 +773,7 @@
              }
          }
      }
@@ -134,10 +135,10 @@ __END__
 +    if !matches!(install, Install::Homebrew(_)) && let Some(file) = setup::remove_from_path(&bin_root()) {
          println!("✓ Took {} off your PATH ({file})", tilde(&bin_root()));
      }
-     for dir in relay_api::browse_files() {
+     for dir in unique_paths(relay_api::browse_files()) {
 --- a/rust/crates/browse/src/update.rs
 +++ b/rust/crates/browse/src/update.rs
-@@ -172,7 +172,7 @@
+@@ -173,7 +173,7 @@
              Install::Runner(Runner::YarnDlx) => Kind::YarnDlx,
              Install::Pacman(_) => Kind::Pacman,
              Install::Checkout => Kind::Checkout,
@@ -146,7 +147,7 @@ __END__
          }
      }
  
-@@ -630,6 +630,11 @@
+@@ -646,6 +646,11 @@
  /// `browse update [--check] [--mode <on|notify|off>]`.
  pub fn command(args: &[String]) -> anyhow::Result<()> {
      let Options { check_only, mode } = parse(args)?;
@@ -158,7 +159,7 @@ __END__
      if let Some(mode) = mode {
          set_mode(mode)?;
          println!("Automatic updates: {}", describe_mode(mode));
-@@ -638,7 +643,6 @@
+@@ -654,7 +659,6 @@
          }
          return Ok(());
      }
@@ -166,7 +167,7 @@ __END__
      let binary = match &install {
          Install::Global(global) => return package_command_update(&install, global, check_only),
          Install::Runner(runner) => {
-@@ -681,7 +685,7 @@
+@@ -697,7 +701,7 @@
              return Ok(());
          }
          Install::Binary(binary) => Some(binary.clone()),
@@ -175,7 +176,7 @@ __END__
      };
      let checked = check(&install)?;
      // A manual check that reached the service clears a stale `failed` from the background loop, as the package manager
-@@ -744,7 +748,7 @@
+@@ -760,7 +764,7 @@
  pub fn status_json() -> Value {
      let state = state();
      let install = install();
@@ -184,7 +185,7 @@ __END__
      let exe = crate::relay::current_exe().unwrap_or_else(|_| "browse".into());
      // The command that runs this install's CLI in a terminal (cli/src/paths.ts `cliPrefix`).
      let cli = match &install {
-@@ -762,6 +766,9 @@
+@@ -778,6 +782,9 @@
          "version": VERSION,
          "channel": channel(),
      });
@@ -194,7 +195,7 @@ __END__
      if override_mode().is_some() {
          let by = if std::env::var_os("OPENCODE_BROWSER_AUTO_UPDATE").is_some() { "OPENCODE_BROWSER_AUTO_UPDATE" } else { "OPENCODE_BROWSER_UPDATE_CHECK" };
          status["overriddenBy"] = json!(by);
-@@ -818,6 +825,7 @@
+@@ -848,6 +855,7 @@
              line.push_str(&format!("; update with your AUR helper (`yay -Syu {}` or `paru -Syu {}`)", pacman.package, pacman.package));
              return line;
          }
@@ -202,7 +203,7 @@ __END__
          Install::Checkout => return "a build from a checkout; it doesn't update itself".into(),
          Install::Other => {
              return format!("not installed in a way that updates; {}", switch_hint(exe));
-@@ -872,7 +880,7 @@
+@@ -917,7 +925,7 @@
      }
  
      fn new(install: Install, idle: Arc<dyn Fn() -> bool + Send + Sync>) -> Option<(Updater, Worker)> {
