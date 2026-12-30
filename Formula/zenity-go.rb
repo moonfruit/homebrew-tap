@@ -1,8 +1,8 @@
 class ZenityGo < Formula
   desc "Zenity dialogs for Golang, Windows, macOS"
   homepage "https://pkg.go.dev/github.com/ncruces/zenity"
-  url "https://github.com/ncruces/zenity/archive/refs/tags/v0.10.15.tar.gz"
-  sha256 "ed900c7f0a16976fa57c06000f4a9e06e65dce669a475f54d52ddc2b77027e24"
+  url "https://github.com/ncruces/zenity/archive/refs/tags/v0.10.16.tar.gz"
+  sha256 "61252326c6d822547594a3115abd8261d59167ccfc7dbebc0b2d7318083a68c3"
   license "MIT"
 
   bottle do
