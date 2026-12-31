@@ -1,8 +1,8 @@
 class Lmfpd < Formula
   desc "Detect language model fingerprints and collect reference samples"
   homepage "https://lm.ikale.io/"
-  url "https://registry.npmjs.org/lmfpd/-/lmfpd-0.0.1798611342410.tgz"
-  sha256 "cc9cc8da53cec1f16644e86a83e4abbee5d9b337867c942d5a56f6f2f7c52f26"
+  url "https://registry.npmjs.org/lmfpd/-/lmfpd-0.0.1798703524416.tgz"
+  sha256 "99fc699b1f891019115532e61216f66a70384edc672be253135c2bc139194311"
   license "MIT"
 
   bottle do
