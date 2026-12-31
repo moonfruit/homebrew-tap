@@ -1,8 +1,8 @@
 class LzcCli < Formula
   desc "Client for Lazycat hardware"
   homepage "https://www.npmjs.com/package/@lazycatcloud/lzc-cli"
-  url "https://registry.npmjs.org/@lazycatcloud/lzc-cli/-/lzc-cli-2.0.9.tgz"
-  sha256 "78ae56ee70992b64a57718b14e22594934db2500d42e35c1998db47970636ad2"
+  url "https://registry.npmjs.org/@lazycatcloud/lzc-cli/-/lzc-cli-2.0.13.tgz"
+  sha256 "028abc855545301e1ddbb749e4ee295dc9c684c462974d5f7b00c5f45c15b136"
   license "ISC"
 
   bottle do
