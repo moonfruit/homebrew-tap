@@ -7,12 +7,11 @@ class ZenityGo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    rebuild 2
-    manifest_sha256 "1b84576cc9beff8dbdfd29bb049a0ebb18eb90bbdcfb172a871cb357a795cca8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e11b841334d89bb1e4cf68dacaad005d4d2a7028f0c19ef80e3c360f9a03b6b3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e11b841334d89bb1e4cf68dacaad005d4d2a7028f0c19ef80e3c360f9a03b6b3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b733d10c5756aaedee02b20f9cecefb518ad3a6dbab0fb98e2a599fd8223fb1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7493720c0233d1419da9ac1022dcc02783c2bed30df3e2f6f827ed356ac4720a"
+    manifest_sha256 "27e930773c29f0e56559da0888086e74224e99aadcdca34ae949ab7f89f5121f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38edfa280e76e2a31c34dbadf438bc0815ed6592aadc652a022971a45b34f06f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "38edfa280e76e2a31c34dbadf438bc0815ed6592aadc652a022971a45b34f06f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb3c1f8707b377d63f815f205f0b04dc9cc04e85e2b8238d50a5985ed95d5113"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7c63a99abe3478fd8047ee370c5dda982d1f244074e75e17a29adf12791c0f1c"
   end
 
   depends_on "go" => :build
