@@ -7,8 +7,8 @@ class Lmfpd < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "17523dadcfa5715d622c0c02bc95ffd96252cd120a9f146dae285e1559330483"
-    sha256 cellar: :any_skip_relocation, all: "8f3b8e8c65c804a16b13ed05c7ef699c82e750e3fdd33846f086a492ccb9348a"
+    manifest_sha256 "b0a6daba92221fb6d44ed1a77f2868cf1eceacac03542616a8259b9b736342dc"
+    sha256 cellar: :any_skip_relocation, all: "b5e4a04a9384b320312269242719049a6509721e5b2e76f51d9b97332a571762"
   end
 
   depends_on "node"
