@@ -1,8 +1,8 @@
 class ClaudeMem < Formula
   desc "Persistent memory compression system for Claude Code"
   homepage "https://github.com/thedotmack/claude-mem"
-  url "https://registry.npmjs.org/claude-mem/-/claude-mem-18.1.2.tgz"
-  sha256 "e3497729a0b018e12572c8636c2367db5f34264b2d584d511561561a6e3cc759"
+  url "https://registry.npmjs.org/claude-mem/-/claude-mem-18.4.0.tgz"
+  sha256 "077f0065b9bcfef2421a1590ccdcbcc982ef16837424a19b1b2aedea98a90007"
   license "Apache-2.0"
 
   bottle do
