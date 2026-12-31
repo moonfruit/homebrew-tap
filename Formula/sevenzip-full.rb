@@ -8,11 +8,11 @@ class SevenzipFull < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    manifest_sha256 "7ff39677f888038583e071be7c4b86e6250daf980f44b853774157553d74e7dd"
-    sha256 cellar: :any, arm64_golden_gate: "18d938d5d7f11f45b2544938d2ff81cacd49013ddd3e29585081a5f3af460e80"
-    sha256 cellar: :any, arm64_tahoe:       "a3f42dab8b80081845b960a649f869fb9e94e95174d0deb3da5c7b52414546fd"
-    sha256 cellar: :any, arm64_linux:       "49c652cbdb6a2cd879aadcadeb920489e0219584bd1c8a1603dd7468a9855a52"
-    sha256 cellar: :any, x86_64_linux:      "29053461e78ad423da15a6554f317dc74e82c8cbd6e85529eadf312c93cc0c3e"
+    manifest_sha256 "ffd277cfc3b0d34b667d1c339ab7e103c9f3bce1d8931ed375b7946ec2a8788f"
+    sha256 cellar: :any, arm64_golden_gate: "0052ab25134528664ee798a8215d01ca4c1960fc575a7408343bf4aaad300a2c"
+    sha256 cellar: :any, arm64_tahoe:       "d2b172208afa483793c88c18efaa724705773e6385a47790313ab6a064688981"
+    sha256 cellar: :any, arm64_linux:       "289a48a94bf43ec49cdcd4d9f7d967dd054ba8a36d5f56f7b0e26c2537601b9f"
+    sha256 cellar: :any, x86_64_linux:      "874e27fbe9665ea4e44ced389a35ec9d351953202b2d373f871eb785a2d02a73"
   end
 
   conflicts_with "sevenzip", because: "both install `7z`, `7za`, `7zr` and `7zz` binaries"
