@@ -7,12 +7,11 @@ class LzcCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/moonfruit/bottle"
-    rebuild 3
-    manifest_sha256 "6efa0feeae34aea5e921a3af8edbdc30e764f3416aafcf766894be8e17c48598"
-    sha256 cellar: :any, arm64_golden_gate: "5032b97a26ea5588752135a9f4249dc4594a649d7f3ab493ba4d4965cf0d6268"
-    sha256 cellar: :any, arm64_tahoe:       "5032b97a26ea5588752135a9f4249dc4594a649d7f3ab493ba4d4965cf0d6268"
-    sha256 cellar: :any, arm64_linux:       "fd15ad84d5335a6e0884e5721cee14f28885f10dcf3d46a193d118ac1afe93e6"
-    sha256 cellar: :any, x86_64_linux:      "6b7bbc62a7eedbc55b8c0039f7ce3a604bccb81dce9c21c86954373ed8160be5"
+    manifest_sha256 "7dd965015eb150fc304f84d9bed4a545888d8ba6de113165e6b3b1e0f2fd2fa0"
+    sha256 cellar: :any, arm64_golden_gate: "fa514b2dddbf1cb6b5e3d4a24fe284e8bd8382914e24ce0fa29d4ff9326cd2d6"
+    sha256 cellar: :any, arm64_tahoe:       "fa514b2dddbf1cb6b5e3d4a24fe284e8bd8382914e24ce0fa29d4ff9326cd2d6"
+    sha256 cellar: :any, arm64_linux:       "656b97f7c3632716cd519dd5fd9720e4b917da26f77f3ee44c2936415a566640"
+    sha256 cellar: :any, x86_64_linux:      "41dc214fa8a7c2432339ac8d1b05f310fde1d464ec99e468c9bd438cb6a50b67"
   end
 
   depends_on "node"
